@@ -12,7 +12,7 @@ export default function WhyChooseUs() {
     const features = [
         {
             title: "End-to-End AML Compliance Support",
-            description: "From risk assessment to reporting, Insights Integrators manages the complete AML lifecycle, ensuring nothing is missed or misinterpreted.",
+            description: "From risk assessment to reporting, Insight Integrators manages the complete AML lifecycle, ensuring nothing is missed or misinterpreted.",
             icon: <Shield className="w-5 h-5 text-[#4f2e80]" />
         },
         {
@@ -27,7 +27,7 @@ export default function WhyChooseUs() {
         },
         {
             title: "Robust Due Diligence Frameworks",
-            description: "Insights Integrators implements structured KYC, screening, and verification processes to reduce exposure to financial crime and regulatory risk.",
+            description: "Insight Integrators implements structured KYC, screening, and verification processes to reduce exposure to financial crime and regulatory risk.",
             icon: <UserCheck className="w-5 h-5 text-[#4f2e80]" />
         },
         {
@@ -50,12 +50,12 @@ export default function WhyChooseUs() {
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-block px-4 py-1.5 rounded-full bg-[#4f2e80]/10 border border-[#4f2e80]/30 mb-5">
                         <span className="text-sm font-bold tracking-wider text-[#4f2e80] uppercase">
-                            Why Insights Integrators
+                            Why Insight Integrators
                         </span>
                     </div>
                     
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6">
-                        Why Choose Insights Integrators
+                        Why Choose Insight Integrators
                     </h2>
                     
                     <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">

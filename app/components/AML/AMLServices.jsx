@@ -21,7 +21,7 @@ export default function AMLServices() {
             icon: <Users className="w-6 h-6 text-white" />
         },
         {
-            title: "Periodic AML/CFT Report",
+            title: "Periodic AML/CFT/CPF Report",
             description: "We prepare periodic AML compliance report for you to stay compliant and stress-free.",
             icon: <Globe className="w-6 h-6 text-white" />
         },
@@ -72,7 +72,7 @@ export default function AMLServices() {
                         Anti Money Laundering Compliance Services in Dubai
                     </h2>
                     <p className="text-lg text-gray-600">
-                        We help DNFBPs in the UAE meet all AML/CFT requirements with ease, whether you're setting up for the first time or upgrading your framework. Our experts ensure you're not just compliant, but always audit-ready.
+                        We help DNFBPs in the UAE meet all AML/CFT/CPF requirements with ease, whether you're setting up for the first time or upgrading your framework. Our experts ensure you're not just compliant, but always audit-ready.
                     </p>
                 </div>
 

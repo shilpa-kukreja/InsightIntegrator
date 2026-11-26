@@ -67,7 +67,7 @@ export default function DNFBPCategories() {
                         Who is Considered a DNFBP in the UAE?
                     </h2>
                     <p className="text-lg text-gray-600">
-                        According to Federal Decree Law No. 20 of 2018 and Cabinet Decision No. 10 of 2019, the following entities are classified as DNFBPs:
+                        According to Federal Decree-Law No. 10 of 2025 and Cabinet Resolution No. 134 of 2025, the following entities are classified as DNFBPs:
                     </p>
                 </div>
 
@@ -100,7 +100,7 @@ export default function DNFBPCategories() {
                 {/* Bottom Text */}
                 <div className="mt-16 max-w-5xl text-left text-lg text-gray-600 leading-relaxed">
                     <p>
-                        These sectors are particularly vulnerable to money laundering risks due to the nature of the transactions they handle, which are high-value, cross-border, or complex. If your business operates in any of these sectors, you are legally required to comply with AML/CFT regulations and register with the goAML system operated by the UAE's Financial Intelligence Unit (FIU).
+                        These sectors are particularly vulnerable to money laundering risks due to the nature of the transactions they handle, which are high-value, cross-border, or complex. If your business operates in any of these sectors, you are legally required to comply with AML/CFT/CPF regulations and register with the goAML system operated by the UAE's Financial Intelligence Unit (FIU).
                     </p>
                 </div>
 

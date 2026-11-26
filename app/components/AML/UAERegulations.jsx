@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 export default function UAERegulations() {
     const regulations = [
         {
-            title: "Federal Decree Law No. 20 of 2018",
+            title: "Federal Decree-Law No. 10 of 2025",
             description: "The foundational legislation on Anti-Money Laundering (AML) and Combating the Financing of Terrorism (CFT) is applicable to all financial institutions and DNFBPs operating in the UAE.",
             icon: <Scale className="w-5 h-5 text-[#4f2e80]" />
         },
@@ -16,13 +16,13 @@ export default function UAERegulations() {
             icon: <ListChecks className="w-5 h-5 text-[#4f2e80]" />
         },
         {
-            title: "Cabinet Decision No. 10 of 2019",
+            title: "Cabinet Resolution No. 134 of 2025",
             description: "Issued to implement the provisions of Decree Law No. 20 of 2018, this decision outlines detailed AML compliance obligations for DNFBPs, including risk assessments, policies, and reporting.",
             icon: <FileText className="w-5 h-5 text-[#4f2e80]" />
         },
         {
             title: "Guidelines for DNFBPs",
-            description: "Sector-specific AML/CFT guidance issued by the Ministry of Economy helps DNFBPs understand how to apply legal requirements based on their operational risks and activities.",
+            description: "Sector-specific AML/CFT/CPF guidance issued by the Ministry of Economy helps DNFBPs understand how to apply legal requirements based on their operational risks and activities.",
             icon: <BookOpen className="w-5 h-5 text-[#4f2e80]" />
         }
     ];
@@ -44,7 +44,7 @@ export default function UAERegulations() {
                     </h2>
                     
                     <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                        A quick overview of the core UAE AML/CFT legal instruments and guidance affecting Financial Institutions and DNFBPs.
+                        A quick overview of the core UAE AML/CFT/CPF legal instruments and guidance affecting Financial Institutions and DNFBPs.
                     </p>
                 </div>
 

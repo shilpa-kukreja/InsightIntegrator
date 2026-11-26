@@ -145,7 +145,7 @@ export default function HomePage() {
                   </h1>
                   
                   <p className="text-gray-200 text-base sm:text-lg leading-relaxed mb-8">
-                    Ignoring AML rules can cost your business fines, frozen accounts, and credibility. At Insights Integrators, we make AML compliance simple for you.
+                    Ignoring AML rules can cost your business fines, frozen accounts, and credibility. At Insight Integrators, we make AML compliance simple for you.
                   </p>
 
                   <ul className="space-y-4 mb-8">

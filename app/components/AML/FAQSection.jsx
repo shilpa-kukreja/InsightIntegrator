@@ -27,7 +27,7 @@ export default function FAQSection() {
         },
         {
             question: "What is an AML risk assessment, and why is it important?",
-            answer: "An AML risk assessment helps identify and evaluate exposure to money laundering in the UAE based on your business activities. It’s a regulatory requirement that ensures your controls are risk-based, effective, and aligned with the UAE’s AML/CFT framework."
+            answer: "An AML risk assessment helps identify and evaluate exposure to money laundering in the UAE based on your business activities. It’s a regulatory requirement that ensures your controls are risk-based, effective, and aligned with the UAE’s AML/CFT/CPF framework."
         },
         {
             question: "Do you assist with Ministry of Economy (MOE) inspections?",

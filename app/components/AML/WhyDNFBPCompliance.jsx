@@ -7,7 +7,7 @@ export default function WhyDNFBPCompliance() {
     const reasons = [
         {
             title: "Legal Obligation",
-            description: "UAE Ministry of Economy & FIU enforce strict AML UAE rules. Fines range from AED 50,000 to AED 5M.",
+            description: "UAE Ministry of Economy & FIU enforce strict AML UAE rules. Fines range from AED 50,000 to AED 10M.",
             icon: <Wrench className="w-5 h-5 text-gray-700" />
         },
         {

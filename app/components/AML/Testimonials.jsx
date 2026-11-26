@@ -5,17 +5,17 @@ import { motion } from "framer-motion";
 export default function Testimonials() {
     const testimonials = [
         {
-            quote: "At first, I wasn't sure whether my company even qualified as a DNFBP. Insights Integrators' experts made it simple, clarified the requirements, and built our AML framework without delays.",
+            quote: "At first, I wasn't sure whether my company even qualified as a DNFBP. Insight Integrators' experts made it simple, clarified the requirements, and built our AML framework without delays.",
             author: "Managing Director",
             role: "Real Estate Brokerage, Dubai"
         },
         {
-            quote: "With regulations shifting so often, we struggled to keep up. Insights Integrators didn't just design our AML policies; they streamlined our audit prep by 40%. For once, we feel ahead of compliance instead of catching up.",
+            quote: "With regulations shifting so often, we struggled to keep up. Insight Integrators didn't just design our AML policies; they streamlined our audit prep by 40%. For once, we feel ahead of compliance instead of catching up.",
             author: "Finance Manager",
             role: "Gold Trading Company, UAE"
         },
         {
-            quote: "We needed AML compliance fast to onboard international partners. Insights Integrators' team acted quickly, aligned our policies with VARA guidelines, and gave us the confidence to expand without fear of regulatory setbacks.",
+            quote: "We needed AML compliance fast to onboard international partners. Insight Integrators' team acted quickly, aligned our policies with VARA(Virtual Assets Regulatory Authority) guidelines, and gave us the confidence to expand without fear of regulatory setbacks.",
             author: "CEO",
             role: "FinTech Startup, UAE"
         }
@@ -38,7 +38,7 @@ export default function Testimonials() {
                     </h2>
                     
                     <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
-                        Behind every rating and review is a business that found AML clarity with Insights Integrators.
+                        Behind every rating and review is a business that found AML clarity with Insight Integrators.
                     </p>
                 </div>
 
