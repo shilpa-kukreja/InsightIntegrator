@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
     ];
 
     return (
-        <section id="why-choose-us" className="py-20 bg-gray-50/50">
+        <section id="why-choose-us" className="sm:py-12 py-10 bg-gray-50/50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Section Header */}

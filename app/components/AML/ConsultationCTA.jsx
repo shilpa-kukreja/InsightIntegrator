@@ -7,7 +7,7 @@ export default function ConsultationCTA() {
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
     return (
-        <section className="w-full bg-gradient-to-r from-[#4f2e80] via-[#5d3a94] to-[#3a2260] py-20 px-4 sm:px-6 lg:px-8">
+        <section className="w-full bg-gradient-to-r from-[#4f2e80] via-[#5d3a94] to-[#3a2260] sm:py-12 py-10 px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
                 
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">

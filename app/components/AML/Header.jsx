@@ -1,35 +1,61 @@
 "use client";
 
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Menu,
-  X,
-  Shield,
-  ChevronDown,
-  Building2,
-  Calendar,
-  Globe,
-} from "lucide-react";
+import { Phone, Mail, MapPin, Menu, X, ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ContactPopup from "../../components/landingcomponents/ContactPopup";
 import Link from "next/link";
 
+/* ---------- animation variants for the sidebar links ---------- */
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.07, delayChildren: 0.15 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: 28 },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
 
+  /* ---------- sticky header shadow on scroll ---------- */
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  /* ---------- lock body scroll while sidebar is open ---------- */
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isMenuOpen]);
+
+  /* ---------- close on ESC ---------- */
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   // Navigation Links
   const navLinks = [
@@ -42,7 +68,7 @@ export default function Header() {
 
   return (
     <>
-      {/* Main Header */}
+      {/* ===================== Main Header ===================== */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
@@ -71,7 +97,6 @@ export default function Header() {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-8">
-              {/* Navigation Links */}
               <div className="flex items-center gap-6">
                 {navLinks.map((link) => (
                   <a
@@ -80,13 +105,11 @@ export default function Header() {
                     className="text-gray-700 hover:text-[#4f2e80] font-semibold text-[15px] transition-colors duration-200 relative group"
                   >
                     {link.name}
-                    {/* Hover Underline Effect */}
                     <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#4f2e80] group-hover:w-full transition-all duration-300 rounded-full" />
                   </a>
                 ))}
               </div>
 
-              {/* Desktop CTA Button */}
               {/* Desktop CTA Button */}
               <motion.a
                 href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20discuss%20compliance%20advisory."
@@ -97,70 +120,170 @@ export default function Header() {
                 className="relative group overflow-hidden bg-[#4f2e80] text-white px-8 py-3 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-3 shadow-lg shadow-[#4f2e80]/30"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-
                 <span className="relative z-10">Contact Now</span>
               </motion.a>
             </nav>
 
             {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 text-gray-800"
+            <motion.button
+              onClick={() => setIsMenuOpen(true)}
+              whileTap={{ scale: 0.92 }}
+              aria-label="Open menu"
+              aria-expanded={isMenuOpen}
+              className="lg:hidden relative grid h-11 w-11 place-items-center rounded-xl text-gray-800 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
             >
-              {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
-            </button>
+              <Menu size={26} />
+            </motion.button>
           </div>
-
-          {/* Mobile Menu */}
-          <AnimatePresence>
-            {isMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="lg:hidden overflow-hidden border-t border-gray-100"
-              >
-                <div className="py-6 space-y-2">
-                  {/* Mobile Navigation Links */}
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setIsMenuOpen(false)} // Close menu on click
-                      className="block text-gray-700 hover:text-[#4f2e80] hover:bg-gray-50 font-semibold text-base py-3 px-4 rounded-lg transition-colors"
-                    >
-                      {link.name}
-                    </a>
-                  ))}
-
-                  {/* Mobile CTA Button */}
-                  {/* Mobile CTA Button */}
-                  <div className="pt-4 mt-2 border-t border-gray-100 px-2">
-                    <motion.a
-                      href="https://wa.me/971526806400?text=Hi%20I%20am%20looking%20for%20AML%20services"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full bg-[#4f2e80] text-white px-6 py-3.5 rounded-xl font-semibold text-base shadow-lg shadow-[#4f2e80]/20 flex items-center justify-center gap-3 hover:bg-[#4f2e80] transition-colors"
-                    >
-                      {/* WhatsApp SVG Icon */}
-                      {/* <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 24 24" 
-      fill="currentColor" 
-      className="w-5 h-5"
-    >
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-    </svg> */}
-                      Contact Now
-                    </motion.a>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </header>
+
+      {/* ===================== Mobile Sidebar Drawer ===================== */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <div className="fixed inset-0 z-[100] lg:hidden">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              onClick={closeMenu}
+              className="absolute inset-0 bg-[#1a0f2b]/50 backdrop-blur-sm"
+            />
+
+            {/* Sliding Panel */}
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 32, mass: 0.9 }}
+              className="absolute top-0 right-0 flex h-full w-[86%] max-w-[380px] flex-col bg-white shadow-[-24px_0_70px_-20px_rgba(79,46,128,0.45)]"
+            >
+              {/* Top accent line */}
+              <div className="h-1 w-full bg-gradient-to-r from-[#4f2e80] via-[#8b6cc4] to-[#4f2e80]" />
+
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+                <Link href="/" onClick={closeMenu} className="flex items-center">
+                  <img
+                    src="/landingimages/image/logos.png"
+                    alt="Insights Integrators"
+                    className="w-28"
+                  />
+                </Link>
+
+                <button
+                  onClick={closeMenu}
+                  aria-label="Close menu"
+                  className="group grid h-10 w-10 place-items-center rounded-full bg-gray-50 text-gray-500 transition-colors duration-300 hover:bg-[#4f2e80] hover:text-white"
+                >
+                  <X
+                    size={20}
+                    className="transition-transform duration-300 group-hover:rotate-90"
+                  />
+                </button>
+              </div>
+
+              {/* Scrollable Nav */}
+              <motion.nav
+                variants={containerVariants}
+                initial="hidden"
+                animate="show"
+                className="flex-1 overflow-y-auto px-5 py-6"
+              >
+                <p className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.22em] text-gray-400">
+                  Navigation
+                </p>
+
+                <div className="space-y-1">
+                  {navLinks.map((link, i) => (
+                    <motion.a
+                      key={link.name}
+                      href={link.href}
+                      onClick={closeMenu}
+                      variants={itemVariants}
+                      className="group flex items-center justify-between rounded-xl px-3 py-3.5 text-[15px] font-semibold text-gray-700 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="text-[11px] font-bold tabular-nums text-gray-300 transition-colors duration-200 group-hover:text-[#4f2e80]/60">
+                          0{i + 1}
+                        </span>
+                        {link.name}
+                      </span>
+                      <ArrowRight
+                        size={16}
+                        className="-translate-x-2 text-[#4f2e80] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                      />
+                    </motion.a>
+                  ))}
+                </div>
+
+                {/* Contact Info Card */}
+                <motion.div
+                  variants={itemVariants}
+                  className="mt-8 rounded-2xl border border-[#4f2e80]/10 bg-gradient-to-br from-[#4f2e80]/[0.06] to-transparent p-5"
+                >
+                  <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#4f2e80]/70">
+                    Get in touch
+                  </p>
+
+                  <a
+                    href="tel:+971526806400"
+                    className="mb-3 flex items-center gap-3 text-sm font-medium text-gray-700 transition-colors hover:text-[#4f2e80]"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-[#4f2e80] shadow-sm">
+                      <Phone size={16} />
+                    </span>
+                    +971 52 680 6400
+                  </a>
+
+                  {/* 🔁 replace with your real email */}
+                  <a
+                    href="mailto:info@insightintegrators.com"
+                    className="mb-3 flex items-center gap-3 text-sm font-medium text-gray-700 transition-colors hover:text-[#4f2e80]"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-[#4f2e80] shadow-sm">
+                      <Mail size={16} />
+                    </span>
+                    info@insightintegrators.com
+                  </a>
+
+                  <div className="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-[#4f2e80] shadow-sm">
+                      <MapPin size={16} />
+                    </span>
+                    Dubai, UAE
+                  </div>
+                </motion.div>
+              </motion.nav>
+
+              {/* Sticky Footer CTA */}
+              <div className="border-t border-gray-100 bg-white px-6 py-5">
+                <motion.a
+                  href="https://wa.me/971526806400?text=Hi%20I%20am%20looking%20for%20AML%20services"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  whileTap={{ scale: 0.97 }}
+                  className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#4f2e80] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#4f2e80]/25"
+                >
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+                  <span className="relative z-10">Contact Now</span>
+                  <ArrowRight
+                    size={18}
+                    className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </motion.a>
+
+                <p className="mt-3 text-center text-[11px] tracking-wide text-gray-400">
+                  Trusted compliance advisory partner
+                </p>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Contact Popup */}
       {open && <ContactPopup onClose={() => setOpen(false)} />}

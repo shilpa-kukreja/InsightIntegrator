@@ -40,7 +40,7 @@ export default function FAQSection() {
     };
 
     return (
-        <section id="faq" className="py-20 bg-white">
+        <section id="faq" className="sm:py-12 py-10 bg-white">
             <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Section Header */}
