@@ -114,7 +114,7 @@ export default function Header() {
 
       {/* Main Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`relative z-40 transition-all duration-300 ${
           isScrolled
             ? "bg-white/95 backdrop-blur-md shadow-2xl shadow-blue-900/10 border-b border-blue-100"
             : "bg-white shadow-lg"

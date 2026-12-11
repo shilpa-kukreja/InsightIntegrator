@@ -140,8 +140,12 @@ export default function HomePage() {
   // ==================== PAGE RENDER ====================
   return (
     <>
-      <AnnouncementBar />
-      <Header />
+         {/* Sticky Announcement + Header */}
+    <div className="sticky top-0 z-50 w-full">
+        <AnnouncementBar />
+        <Header />
+    </div>
+
 
       {/* ==================== HERO BANNER ==================== */}
       <section
