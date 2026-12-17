@@ -208,7 +208,7 @@ export default function ErpComparisonSection({ onBookDemo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45, delay: 0.12 }}
-          className="mt-8 relative overflow-hidden rounded-2xl border border-[#4f2e80]/30 bg-gradient-to-r from-[#180d29] via-[#261342] to-[#381c61] p-6 text-white shadow-xl shadow-[#4f2e80]/20 sm:p-8"
+          className="mt-8 relative overflow-hidden rounded-2xl border border-[#4f2e80]/30 bg-[#381c61] p-6 text-white shadow-xl shadow-[#4f2e80]/20 sm:p-8"
         >
           {/* Subtle accent glow inside dark banner */}
           <div
@@ -248,7 +248,7 @@ export default function ErpComparisonSection({ onBookDemo }) {
                 </a>
 
                 <a
-                  href="https://wa.me/971585600903?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20free%20ERP%20e-invoicing%20demo."
+                  href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20free%20ERP%20e-invoicing%20demo."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-semibold text-white transition-all duration-200 hover:border-white/40 hover:bg-white/[0.12] sm:text-sm"
@@ -267,11 +267,11 @@ export default function ErpComparisonSection({ onBookDemo }) {
                   href="tel:+971585600903"
                   className="font-semibold text-white underline decoration-white/30 underline-offset-2 hover:text-purple-200"
                 >
-                  +971 58 560 0903
+                  +971526806400
                 </a>{" "}
                 ·{" "}
                 <a
-                  href="mailto:info@insightintegrators.com"
+                  href="mailto:info@insightintegrators.ae"
                   className="font-semibold text-white underline decoration-white/30 underline-offset-2 hover:text-purple-200"
                 >
                   info@insightintegrators.com

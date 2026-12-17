@@ -49,7 +49,7 @@ export default function PricingSection({ onBookDemo }) {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="relative overflow-hidden bg-[#f8f9fb] py-14 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-[#f8f9fb] py-8 sm:py-12"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header Block */}

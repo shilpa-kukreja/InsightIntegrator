@@ -267,6 +267,7 @@ export default function HeroSection() {
             <div className="flex flex-col items-start gap-3">
               <a
                 href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20discuss%20UAE%20E-Invoicing."
+                Contact Information
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 rounded-full bg-[#4f2e80] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#4f2e80]/25 transition-all duration-200 hover:bg-[#3f2368]"
@@ -511,7 +512,7 @@ export default function HeroSection() {
                       href="tel:+971585600903"
                       className="font-semibold text-[#4f2e80] hover:underline"
                     >
-                      +971 58 560 0903
+                      +971526806400
                     </a>
                   </p>
                 </form>

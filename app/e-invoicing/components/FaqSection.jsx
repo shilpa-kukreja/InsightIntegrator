@@ -234,7 +234,7 @@ export default function FaqSection({ onBookDemo }) {
             </a>
 
             <a
-              href="https://wa.me/971585600903?text=Hello%20Insight%20Integrators,%20I%20have%20a%20question%20about%20UAE%20E-Invoicing."
+              href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20have%20a%20question%20about%20UAE%20E-Invoicing."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#4f2e80]/20 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-[#4f2e80] hover:text-[#4f2e80]"

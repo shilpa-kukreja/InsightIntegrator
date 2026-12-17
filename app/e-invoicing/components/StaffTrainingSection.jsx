@@ -53,13 +53,13 @@ export default function StaffTrainingSection({ onBookDemo }) {
     <section
       id="staff-training"
       aria-labelledby="staff-training-heading"
-      className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-white py-8 sm:py-12"
     >
       {/* Subtle violet ambient glow */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute top-16 -left-20 h-64 w-64 rounded-full bg-[#4f2e80]/[0.05] blur-3xl"
-      />
+      /> */}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">

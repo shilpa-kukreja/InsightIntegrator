@@ -264,7 +264,7 @@ export default function TimelineSection({ onOpenReadiness }) {
                 </a>
 
                 <a
-                  href="https://wa.me/971585600903?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20check%20my%20UAE%20E-Invoicing%20phase."
+                  href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20check%20my%20UAE%20E-Invoicing%20phase."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#4f2e80]/20 bg-white px-5 py-3 text-xs font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-[#4f2e80] hover:text-[#4f2e80] sm:text-sm"

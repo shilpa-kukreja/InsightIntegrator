@@ -57,13 +57,13 @@ export default function CorporateSolutionsSection({ onBookDemo }) {
     <section
       id="corporate-solutions"
       aria-labelledby="corporate-solutions-heading"
-      className="relative overflow-hidden bg-[#faf8fd] py-8 sm:py-12"
+      className="relative overflow-hidden bg-white py-8 sm:py-12"
     >
       {/* Subtle ambient glow */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-16 -right-20 h-64 w-64 rounded-full bg-[#4f2e80]/[0.05] blur-3xl"
-      />
+      /> */}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Overview & Delivery Scope */}

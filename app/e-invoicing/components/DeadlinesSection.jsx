@@ -48,7 +48,7 @@ export default function DeadlinesSection({ onBookDemo }) {
     <section
       id="deadlines"
       aria-labelledby="deadlines-heading"
-      className="relative overflow-hidden bg-[#f8f9fb] py-14 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-[#f8f9fb] py-8 sm:py-12"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header Block */}
