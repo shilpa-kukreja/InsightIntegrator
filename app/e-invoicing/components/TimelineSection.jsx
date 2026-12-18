@@ -43,11 +43,11 @@ const TIMELINE_PHASES = [
   },
 ];
 
-export default function TimelineSection({ onOpenReadiness }) {
+export default function TimelineSection({ onBookDemo }) {
   const handleReadinessClick = (e) => {
-    if (typeof onOpenReadiness === "function") {
+    if (typeof onBookDemo === "function") {
       e.preventDefault();
-      onOpenReadiness();
+      onBookDemo();
     }
   };
 
@@ -252,7 +252,7 @@ export default function TimelineSection({ onOpenReadiness }) {
             <div className="flex flex-col items-stretch gap-2.5 sm:items-start lg:items-end">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href="#hero"
+                  href="#book-demo"
                   onClick={handleReadinessClick}
                   className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#4f2e80] px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-[#4f2e80]/25 transition-all duration-200 hover:bg-[#3f2368] sm:text-sm"
                 >

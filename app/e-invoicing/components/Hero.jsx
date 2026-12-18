@@ -2,16 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Check,
-  ShieldCheck,
-  FileCheck2,
-  Building2,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzgWyH3kpGAIPs9Hpxkzm0BdJ1H4zHpQkKPy1yGgp8oZnMRxiYRIBfzWctrouyAfMrjZA/exec";
+const GOOGLE_SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbzgWyH3kpGAIPs9Hpxkzm0BdJ1H4zHpQkKPy1yGgp8oZnMRxiYRIBfzWctrouyAfMrjZA/exec";
 
 const ERP_OPTIONS = [
   "Odoo",
@@ -34,10 +28,17 @@ const TRUST_PILLS = [
   "Peppol PINT AE ready",
   "Compliant before your deadline",
   "200+ Dedicated industry experts around the globe",
-  "2,700+ companies engagements over the past decade"
+  "2,700+ companies engagements over the past decade",
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ onBookDemo }) {
+  const handleReadinessClick = (e) => {
+    if (typeof onBookDemo === "function") {
+      e.preventDefault();
+      onBookDemo();
+    }
+  };
+
   const [formData, setFormData] = useState({
     fullName: "",
     company: "",
@@ -129,8 +130,7 @@ export default function HeroSection() {
           </div>
 
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
-            UAE E-Invoicing,{" "}
-            <span className="text-[#4f2e80]">Done Right</span>
+            UAE E-Invoicing, <span className="text-[#4f2e80]">Done Right</span>
           </h1>
 
           <p className="mt-2.5 text-base font-bold text-slate-800 sm:text-lg">
@@ -144,112 +144,20 @@ export default function HeroSection() {
 
         {/* Main 2-Column Hero Content */}
         <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Diagram Card + Copy + CTAs + Trust Bullets */}
+          {/* Left Column: Image Card + Copy + CTAs + Trust Bullets */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08 }}
             className="flex flex-col space-y-6 lg:col-span-7"
           >
-            {/* ERP -> ASP -> UAE E-Invoice Architecture Visual */}
-            <div className="relative overflow-hidden rounded-2xl border border-[#4f2e80]/12 bg-white p-5 shadow-xl shadow-[#4f2e80]/[0.06] sm:p-6">
-              <div className="grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
-                {/* Left ERP Mini Cards */}
-                <div className="space-y-2.5 sm:col-span-4">
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/90 p-2.5 shadow-2xs">
-                    <div className="mb-1.5 flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
-                      <span className="h-1.5 w-8 rounded-full bg-slate-300" />
-                    </div>
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
-                      <span>ERP Ledger</span>
-                      <span className="rounded bg-[#4f2e80]/10 px-1.5 py-0.5 text-[10px] text-[#4f2e80]">
-                        XML / PINT
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/90 p-2.5 shadow-2xs">
-                    <div className="mb-1.5 flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                      <span className="h-1.5 w-10 rounded-full bg-slate-300" />
-                    </div>
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
-                      <span>Tax Validation</span>
-                      <span className="text-[10px] text-emerald-700">TRN Ready</span>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-slate-100 bg-slate-50/90 p-2.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-700">
-                      <Building2 size={14} className="text-[#4f2e80]" />
-                      <span>Accredited ASP</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Center Connector Hub */}
-                <div className="flex items-center justify-center sm:col-span-3">
-                  <div className="relative flex flex-col items-center">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#4f2e80] text-white shadow-lg shadow-[#4f2e80]/30 ring-4 ring-[#4f2e80]/15">
-                      <ShieldCheck size={26} />
-                    </div>
-                    <span className="mt-2 rounded-full bg-[#4f2e80]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#4f2e80]">
-                      ASP Bridge
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right Compliant E-Invoice Preview */}
-                <div className="relative sm:col-span-5">
-                  {/* UAE Accent Badge */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-3 -right-2 z-10 flex h-9 w-9 overflow-hidden rounded-full border-2 border-white shadow-md"
-                    title="UAE E-Invoicing"
-                  >
-                    <div className="w-1/4 bg-red-600" />
-                    <div className="flex w-3/4 flex-col">
-                      <div className="h-1/3 bg-emerald-600" />
-                      <div className="h-1/3 bg-white" />
-                      <div className="h-1/3 bg-slate-900" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#4f2e80]/15 bg-gradient-to-br from-white to-[#f8f5fc] p-3.5 shadow-md">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                      <div className="flex items-center gap-1.5">
-                        <FileCheck2 size={15} className="text-[#4f2e80]" />
-                        <span className="text-xs font-bold text-slate-800">
-                          TAX E-INVOICE
-                        </span>
-                      </div>
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                        Cleared
-                      </span>
-                    </div>
-
-                    <div className="mt-2.5 space-y-1.5 text-[11px] text-slate-600">
-                      <div className="flex justify-between">
-                        <span>Standard</span>
-                        <span className="font-semibold text-slate-800">Peppol PINT AE</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>VAT (5%)</span>
-                        <span className="font-semibold text-[#4f2e80]">Verified</span>
-                      </div>
-                      <div className="mt-2 flex items-center justify-between border-t border-dashed border-slate-200 pt-2">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#4f2e80]">
-                          <Sparkles size={11} /> Zero Billing Disruption
-                        </span>
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white">
-                          <Check size={12} />
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            {/* Hero Image Container (matches previous diagram card dimensions) */}
+            <div className="relative w-full overflow-hidden rounded-2xl border border-[#4f2e80]/12 bg-white shadow-xl shadow-[#4f2e80]/[0.06] sm:h-[235px]">
+              <img
+                src="/e-invoicing/hero.png"
+                alt="UAE E-Invoicing ERP to ASP workflow"
+                className="h-full w-full object-cover"
+              />
             </div>
 
             {/* Value Proposition Paragraph */}
@@ -267,7 +175,6 @@ export default function HeroSection() {
             <div className="flex flex-col items-start gap-3">
               <a
                 href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20discuss%20UAE%20E-Invoicing."
-                Contact Information
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 rounded-full bg-[#4f2e80] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#4f2e80]/25 transition-all duration-200 hover:bg-[#3f2368]"
@@ -278,16 +185,17 @@ export default function HeroSection() {
                 </span>
               </a>
 
-              <button
+              <a
+                href="#book-demo"
+                onClick={handleReadinessClick}
                 type="button"
-                onClick={scrollToReadiness}
                 className="group inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-[#4f2e80]/40 hover:text-[#4f2e80] cursor-pointer"
               >
                 <span>Get My Free E-Invoicing Readiness Check</span>
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-[#4f2e80] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={14} />
                 </span>
-              </button>
+              </a>
             </div>
 
             {/* 2x2 Trust Checklist */}

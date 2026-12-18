@@ -6,6 +6,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import ContactPopup from "../../components/landingcomponents/ContactPopup";
 import Link from "next/link";
 
+const WHATSAPP_DEMO_URL =
+  "https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20UAE%20E-Invoicing%20demo.";
+
 /* ---------- animation variants for the sidebar links ---------- */
 const containerVariants = {
   hidden: {},
@@ -23,7 +26,7 @@ const itemVariants = {
   },
 };
 
-export default function Navbar({ onBookDemo }) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -57,14 +60,9 @@ export default function Navbar({ onBookDemo }) {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const handleBookDemoClick = (e) => {
-    e.preventDefault();
+  const handleBookDemoClick = () => {
     closeMenu();
-    if (typeof onBookDemo === "function") {
-      onBookDemo();
-    } else {
-      setOpen(true);
-    }
+    window.open(WHATSAPP_DEMO_URL, "_blank", "noopener,noreferrer");
   };
 
   // Updated E-Invoicing Navigation Links
@@ -121,9 +119,11 @@ export default function Navbar({ onBookDemo }) {
               </div>
 
               {/* Desktop CTA Button: Book a Demo */}
-              <motion.button
-                type="button"
-                onClick={handleBookDemoClick}
+              <motion.a
+                href={WHATSAPP_DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 className="relative group overflow-hidden bg-[#4f2e80] hover:bg-[#3f2368] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-2.5 shadow-lg shadow-[#4f2e80]/30 cursor-pointer"
@@ -135,7 +135,7 @@ export default function Navbar({ onBookDemo }) {
                   size={15}
                   className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5"
                 />
-              </motion.button>
+              </motion.a>
             </nav>
 
             {/* Mobile Menu Button */}

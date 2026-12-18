@@ -14,7 +14,18 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
-export default function Footer({ onOpenPopup }) {
+export default function Footer({ onBookDemo }) {
+
+ const handleReadinessClick = (e) => {
+    if (typeof onBookDemo === "function") {
+      e.preventDefault();
+      onBookDemo();
+    }
+  };
+
+
+
+
   /* ✅ Contact info open by default on mobile */
   const [openContact, setOpenContact] = useState(true);
   const [openServices, setOpenServices] = useState(false);
@@ -131,8 +142,10 @@ export default function Footer({ onOpenPopup }) {
               Schedule a free consultation with our senior advisory team.
             </p>
 
-            <button
-              onClick={onOpenPopup}
+            <a
+            href="#book-demo"
+              onClick={handleReadinessClick}
+        
               className="group relative inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#4f2e80] to-[#7b5aa6] px-6 py-3 rounded-xl font-semibold text-white shadow-lg shadow-[#4f2e80]/30 hover:shadow-xl hover:shadow-[#4f2e80]/40 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
@@ -142,7 +155,7 @@ export default function Footer({ onOpenPopup }) {
                 size={16}
                 className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
               />
-            </button>
+            </a>
 
             <p className="text-[11px] text-gray-500 pt-1">
               Response within 30 minutes • 100% confidential

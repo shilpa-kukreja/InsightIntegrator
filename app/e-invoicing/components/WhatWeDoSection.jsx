@@ -12,7 +12,7 @@ const WHAT_WE_DO_CARDS = [
     title: "Already on Odoo, Dynamics 365 or NetSuite?",
     description:
       "We add compliant e-invoicing to the system you already run.",
-    href: "#solutions",
+    href: "#book-demo",
   },
   {
     id: "legacy-software",
@@ -22,7 +22,7 @@ const WHAT_WE_DO_CARDS = [
     title: "On older or basic software?",
     description:
       "Tally, QuickBooks, Zoho or spreadsheets — we move you to a modern ERP that is e-invoicing ready.",
-    href: "#services",
+    href: "#book-demo",
   },
   {
     id: "not-sure",
@@ -32,7 +32,7 @@ const WHAT_WE_DO_CARDS = [
     title: "Not sure what you need?",
     description:
       "Start with a free readiness check and we will map it out with you.",
-    href: "#hero",
+    href: "#book-demo",
   },
 ];
 
@@ -121,13 +121,13 @@ export default function WhatWeDoSection() {
                 </div>
 
                 {/* Subtle Interactive Footer Cue */}
-                <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-[#4f2e80]">
+                {/* <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-[#4f2e80]">
                   <span>Explore path</span>
                   <ArrowUpRight
                     size={14}
                     className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
-                </div>
+                </div> */}
               </motion.a>
             );
           })}

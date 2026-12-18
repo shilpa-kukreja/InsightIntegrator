@@ -1,12 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Calendar,
-  MessageCircle,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Calendar, MessageCircle, Sparkles } from "lucide-react";
 
 const ERP_COLUMNS = [
   {
@@ -51,7 +46,7 @@ const ROW_LABELS = [
 ];
 
 export default function ErpComparisonSection({ onBookDemo }) {
-  const handleDemoClick = (e) => {
+  const handleReadinessClick = (e) => {
     if (typeof onBookDemo === "function") {
       e.preventDefault();
       onBookDemo();
@@ -236,8 +231,8 @@ export default function ErpComparisonSection({ onBookDemo }) {
             <div className="flex flex-col items-stretch gap-2.5 sm:items-start lg:items-end">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href="#hero"
-                  onClick={handleDemoClick}
+                  href="#book-demo"
+                  onClick={handleReadinessClick}
                   className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#4f2e80] px-5 py-3 text-xs font-semibold text-white ring-1 ring-white/25 shadow-lg shadow-black/20 transition-all duration-200 hover:bg-[#623ba0] sm:text-sm"
                 >
                   <Calendar size={15} />

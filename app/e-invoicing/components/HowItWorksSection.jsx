@@ -43,7 +43,7 @@ const PROCESS_STEPS = [
 ];
 
 export default function HowItWorksSection({ onBookDemo }) {
-  const handleDemoClick = (e) => {
+  const handleReadinessClick = (e) => {
     if (typeof onBookDemo === "function") {
       e.preventDefault();
       onBookDemo();
@@ -162,8 +162,8 @@ export default function HowItWorksSection({ onBookDemo }) {
             <div className="flex flex-col items-stretch gap-3 sm:items-center lg:items-end">
               <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                 <a
-                  href="#hero"
-                  onClick={handleDemoClick}
+                  href="#book-demo"
+                  onClick={handleReadinessClick}
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4f2e80] px-5 py-3 text-xs font-semibold text-white shadow-lg shadow-[#4f2e80]/25 transition-all duration-200 hover:bg-[#3f2368] sm:w-auto sm:text-sm"
                 >
                   <Calendar size={15} className="shrink-0" />
@@ -189,8 +189,6 @@ export default function HowItWorksSection({ onBookDemo }) {
                   </span>
                 </a>
               </div>
-
-              
             </div>
           </div>
         </motion.div>
