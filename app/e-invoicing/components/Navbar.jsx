@@ -1,13 +1,28 @@
 "use client";
 
-import { Phone, Mail, MapPin, Menu, X, ArrowRight, Calendar } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Menu,
+  X,
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+} from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ContactPopup from "../../components/landingcomponents/ContactPopup";
 import Link from "next/link";
 
 const WHATSAPP_DEMO_URL =
   "https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20UAE%20E-Invoicing%20demo.";
+
+const COMPANY_LINKS = [
+  { name: "About Us", href: "https://insightintegrators.ae/about" },
+  { name: "Services", href: "https://insightintegrators.ae/services" },
+  { name: "Contact Us", href: "https://insightintegrators.ae/contact" },
+];
 
 const DEADLINE_TIMESTAMP = new Date("2027-03-31T23:59:59+04:00").getTime();
 
@@ -80,6 +95,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isCompanyOpenDesktop, setIsCompanyOpenDesktop] = useState(false);
+  const [isCompanyOpenMobile, setIsCompanyOpenMobile] = useState(false);
+  const companyRef = useRef(null);
   const [timeLeft, setTimeLeft] = useState({
     days: "00",
     hrs: "00",
@@ -114,24 +132,41 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
+  /* ---------- close desktop dropdown on outside click ---------- */
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (companyRef.current && !companyRef.current.contains(e.target)) {
+        setIsCompanyOpenDesktop(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
   /* ---------- close on ESC ---------- */
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setIsMenuOpen(false);
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        setIsCompanyOpenDesktop(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setIsCompanyOpenMobile(false);
+  };
 
   // Updated E-Invoicing Navigation Links
   const navLinks = [
-    { name: "Industries", href: "#industries" },
-    { name: "Solutions", href: "#solutions" },
     { name: "Services", href: "#services" },
-    { name: "Learning Centre", href: "#learning-centre" },
-    { name: "Company", href: "#company" },
+    { name: "Solutions", href: "#solutions" },
+    { name: "How It Works", href: "#how-it-works" },
+    { name: "FAQ", href: "#faq" },
+    { name: "Company", href: "#company", hasDropdown: true },
   ];
 
   const timerTiles = [
@@ -175,16 +210,78 @@ export default function Navbar() {
               {/* Desktop Navigation */}
               <nav className="hidden lg:flex items-center gap-8">
                 <div className="flex items-center gap-6">
-                  {navLinks.map((link) => (
-                    <a
-                      key={link.name}
-                      href={link.href}
-                      className="text-gray-700 hover:text-[#4f2e80] font-semibold text-[15px] transition-colors duration-200 relative group"
-                    >
-                      {link.name}
-                      <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#4f2e80] group-hover:w-full transition-all duration-300 rounded-full" />
-                    </a>
-                  ))}
+                  {navLinks.map((link) =>
+                    link.hasDropdown ? (
+                      <div
+                        key={link.name}
+                        ref={companyRef}
+                        className="relative"
+                        onMouseEnter={() => setIsCompanyOpenDesktop(true)}
+                        onMouseLeave={() => setIsCompanyOpenDesktop(false)}
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isCompanyOpenDesktop}
+                          aria-haspopup="menu"
+                          onClick={() =>
+                            setIsCompanyOpenDesktop((prev) => !prev)
+                          }
+                          className="text-gray-700 hover:text-[#4f2e80] font-semibold text-[15px] transition-colors duration-200 relative group inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>{link.name}</span>
+                          <ChevronDown
+                            size={15}
+                            className={`transition-transform duration-200 ${
+                              isCompanyOpenDesktop ? "rotate-180" : ""
+                            }`}
+                          />
+                          <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#4f2e80] group-hover:w-full transition-all duration-300 rounded-full" />
+                        </button>
+
+                        <AnimatePresence>
+                          {isCompanyOpenDesktop && (
+                            <motion.div
+                              role="menu"
+                              initial={{ opacity: 0, y: 8 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 6 }}
+                              transition={{ duration: 0.18 }}
+                              className="absolute left-0 top-full pt-2 w-48 z-50"
+                            >
+                              <div className="rounded-xl border border-[#4f2e80]/12 bg-white py-2 shadow-xl shadow-[#4f2e80]/10">
+                                {COMPANY_LINKS.map((item) => (
+                                  <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    role="menuitem"
+                                    onClick={() =>
+                                      setIsCompanyOpenDesktop(false)
+                                    }
+                                    className="flex items-center justify-between px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+                                  >
+                                    <span>{item.name}</span>
+                                    <ArrowRight
+                                      size={13}
+                                      className="opacity-60"
+                                    />
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    ) : (
+                      <a
+                        key={link.name}
+                        href={link.href}
+                        className="text-gray-700 hover:text-[#4f2e80] font-semibold text-[15px] transition-colors duration-200 relative group"
+                      >
+                        {link.name}
+                        <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#4f2e80] group-hover:w-full transition-all duration-300 rounded-full" />
+                      </a>
+                    )
+                  )}
                 </div>
 
                 {/* Desktop CTA Button: Book a Demo */}
@@ -227,13 +324,7 @@ export default function Navbar() {
           role="region"
           aria-label="UAE E-Invoicing Deadline Countdown"
           className="relative overflow-hidden border-y border-white/10 bg-[#4f2e80] text-white shadow-md"
-          // className="relative overflow-hidden border-y border-white/10 bg-gradient-to-r from-[#1d1033] via-[#4f2e80] to-[#281647] text-white shadow-md"
         >
-          {/* <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(216,180,254,0.18),transparent_55%)]"
-          /> */}
-
           <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
             <p className="text-center text-xs font-semibold tracking-tight text-white/95 sm:text-sm">
               No e-invoicing provider by 31 March?{" "}
@@ -288,7 +379,12 @@ export default function Navbar() {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 32, mass: 0.9 }}
+              transition={{
+                type: "spring",
+                stiffness: 300,
+                damping: 32,
+                mass: 0.9,
+              }}
               className="absolute top-0 right-0 flex h-full w-[86%] max-w-[380px] flex-col bg-white shadow-[-24px_0_70px_-20px_rgba(79,46,128,0.45)]"
             >
               {/* Top accent line */}
@@ -329,26 +425,78 @@ export default function Navbar() {
                 </p>
 
                 <div className="space-y-1">
-                  {navLinks.map((link, i) => (
-                    <motion.a
-                      key={link.name}
-                      href={link.href}
-                      onClick={closeMenu}
-                      variants={itemVariants}
-                      className="group flex items-center justify-between rounded-xl px-3 py-3.5 text-[15px] font-semibold text-gray-700 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="text-[11px] font-bold tabular-nums text-gray-300 transition-colors duration-200 group-hover:text-[#4f2e80]/60">
-                          0{i + 1}
+                  {navLinks.map((link, i) =>
+                    link.hasDropdown ? (
+                      <motion.div key={link.name} variants={itemVariants}>
+                        <button
+                          type="button"
+                          aria-expanded={isCompanyOpenMobile}
+                          onClick={() =>
+                            setIsCompanyOpenMobile((prev) => !prev)
+                          }
+                          className="group flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-[15px] font-semibold text-gray-700 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80] cursor-pointer"
+                        >
+                          <span className="flex items-center gap-3">
+                            <span className="text-[11px] font-bold tabular-nums text-gray-300 transition-colors duration-200 group-hover:text-[#4f2e80]/60">
+                              0{i + 1}
+                            </span>
+                            {link.name}
+                          </span>
+                          <ChevronDown
+                            size={16}
+                            className={`text-[#4f2e80] transition-transform duration-200 ${
+                              isCompanyOpenMobile ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isCompanyOpenMobile && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="overflow-hidden pl-9 pr-2"
+                            >
+                              <div className="my-1 space-y-1 border-l-2 border-[#4f2e80]/20 pl-3">
+                                {COMPANY_LINKS.map((item) => (
+                                  <Link
+                                    key={item.name}
+                                    href={item.href}
+                                    onClick={closeMenu}
+                                    className="flex items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+                                  >
+                                    <span>{item.name}</span>
+                                    <ArrowRight size={14} />
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    ) : (
+                      <motion.a
+                        key={link.name}
+                        href={link.href}
+                        onClick={closeMenu}
+                        variants={itemVariants}
+                        className="group flex items-center justify-between rounded-xl px-3 py-3.5 text-[15px] font-semibold text-gray-700 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+                      >
+                        <span className="flex items-center gap-3">
+                          <span className="text-[11px] font-bold tabular-nums text-gray-300 transition-colors duration-200 group-hover:text-[#4f2e80]/60">
+                            0{i + 1}
+                          </span>
+                          {link.name}
                         </span>
-                        {link.name}
-                      </span>
-                      <ArrowRight
-                        size={16}
-                        className="-translate-x-2 text-[#4f2e80] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                      />
-                    </motion.a>
-                  ))}
+                        <ArrowRight
+                          size={16}
+                          className="-translate-x-2 text-[#4f2e80] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                        />
+                      </motion.a>
+                    )
+                  )}
                 </div>
 
                 {/* Contact Info Card */}

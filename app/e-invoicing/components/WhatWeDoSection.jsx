@@ -120,7 +120,7 @@ const SERVICES = [
 export default function WhatWeDoSection() {
   return (
     <section
-      id="solutions"
+      id="services"
       aria-labelledby="what-we-do-heading"
       className="relative overflow-hidden bg-white py-10 sm:py-14"
     >

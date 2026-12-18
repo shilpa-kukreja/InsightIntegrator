@@ -38,7 +38,7 @@ export default function EInvoicingPage() {
    <TimelineSection/>
   
    <SolutionCoversSection/>
-   <AspPeppolSection/>
+   {/* <AspPeppolSection/> */}
    {/* <ErpComparisonSection/> */}
    <HowItWorksSection/>
    <DemoBookingSection/>
