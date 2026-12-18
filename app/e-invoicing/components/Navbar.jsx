@@ -9,6 +9,56 @@ import Link from "next/link";
 const WHATSAPP_DEMO_URL =
   "https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20UAE%20E-Invoicing%20demo.";
 
+const DEADLINE_TIMESTAMP = new Date("2027-03-31T23:59:59+04:00").getTime();
+
+function getTimeLeft() {
+  const diff = Math.max(0, DEADLINE_TIMESTAMP - Date.now());
+  return {
+    days: String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0"),
+    hrs: String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0"),
+    min: String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0"),
+    sec: String(Math.floor((diff / 1000) % 60)).padStart(2, "0"),
+  };
+}
+
+function FlipDigitTile({ value, label }) {
+  return (
+    <div className="flex w-11 flex-col overflow-hidden rounded-md border border-[#4f2e80]/25 bg-white text-center shadow-sm sm:w-12">
+      <div
+        className="relative h-6 overflow-hidden bg-white text-xs font-extrabold tabular-nums text-[#1d1033] sm:h-7 sm:text-sm"
+        style={{ perspective: "260px" }}
+      >
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={value}
+            initial={{ rotateX: -82, y: -4, opacity: 0.35 }}
+            animate={{ rotateX: 0, y: 0, opacity: 1 }}
+            exit={{ rotateX: 82, y: 4, opacity: 0.25 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "50% 50%", backfaceVisibility: "hidden" }}
+            className="relative z-10 flex h-full w-full items-center justify-center"
+          >
+            {value}
+          </motion.span>
+        </AnimatePresence>
+
+        {/* Scoreboard hinge crease & subtle top-flap shading */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-slate-100/50 to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-20 h-[1.5px] -translate-y-1/2 bg-[#4f2e80]/20"
+        />
+      </div>
+      <div className="bg-[#f4effc] py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#4f2e80]">
+        {label}
+      </div>
+    </div>
+  );
+}
+
 /* ---------- animation variants for the sidebar links ---------- */
 const containerVariants = {
   hidden: {},
@@ -30,6 +80,21 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({
+    days: "00",
+    hrs: "00",
+    min: "00",
+    sec: "00",
+  });
+
+  /* ---------- live deadline countdown ---------- */
+  useEffect(() => {
+    setTimeLeft(getTimeLeft());
+    const timer = setInterval(() => {
+      setTimeLeft(getTimeLeft());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   /* ---------- sticky header shadow on scroll ---------- */
   useEffect(() => {
@@ -60,11 +125,6 @@ export default function Navbar() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  const handleBookDemoClick = () => {
-    closeMenu();
-    window.open(WHATSAPP_DEMO_URL, "_blank", "noopener,noreferrer");
-  };
-
   // Updated E-Invoicing Navigation Links
   const navLinks = [
     { name: "Industries", href: "#industries" },
@@ -74,84 +134,140 @@ export default function Navbar() {
     { name: "Company", href: "#company" },
   ];
 
+  const timerTiles = [
+    { label: "days", value: timeLeft.days },
+    { label: "hrs", value: timeLeft.hrs },
+    { label: "min", value: timeLeft.min },
+    { label: "sec", value: timeLeft.sec },
+  ];
+
   return (
     <>
-      {/* ===================== Main Header ===================== */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-2xl shadow-[#4f2e80]/5 border-b border-gray-100"
-            : "bg-white shadow-lg"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-3"
-            >
-              <Link href="/" className="flex items-center gap-3">
-                <div>
-                  <img
-                    src="/landingimages/image/logos.png"
-                    alt="Insights Integrators"
-                    className="w-32"
-                  />
-                </div>
-              </Link>
-            </motion.div>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
-              <div className="flex items-center gap-6">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    className="text-gray-700 hover:text-[#4f2e80] font-semibold text-[15px] transition-colors duration-200 relative group"
-                  >
-                    {link.name}
-                    <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#4f2e80] group-hover:w-full transition-all duration-300 rounded-full" />
-                  </a>
-                ))}
-              </div>
-
-              {/* Desktop CTA Button: Book a Demo */}
-              <motion.a
-                href={WHATSAPP_DEMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                className="relative group overflow-hidden bg-[#4f2e80] hover:bg-[#3f2368] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-2.5 shadow-lg shadow-[#4f2e80]/30 cursor-pointer"
+      {/* ===================== Sticky Header + Countdown Bar ===================== */}
+      <div className="sticky top-0 z-50">
+        {/* Main Header */}
+        <header
+          className={`transition-all duration-300 ${
+            isScrolled
+              ? "bg-white/95 backdrop-blur-md shadow-2xl shadow-[#4f2e80]/5 border-b border-gray-100"
+              : "bg-white shadow-lg"
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-20">
+              {/* Logo */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="flex items-center gap-3"
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                <Calendar size={16} className="relative z-10 text-white/90" />
-                <span className="relative z-10">Book a Demo</span>
-                <ArrowRight
-                  size={15}
-                  className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5"
-                />
-              </motion.a>
-            </nav>
+                <Link href="/" className="flex items-center gap-3">
+                  <div>
+                    <img
+                      src="/landingimages/image/logos.png"
+                      alt="Insights Integrators"
+                      className="w-32"
+                    />
+                  </div>
+                </Link>
+              </motion.div>
 
-            {/* Mobile Menu Button */}
-            <motion.button
-              type="button"
-              onClick={() => setIsMenuOpen(true)}
-              whileTap={{ scale: 0.92 }}
-              aria-label="Open menu"
-              aria-expanded={isMenuOpen}
-              className="lg:hidden relative grid h-11 w-11 place-items-center rounded-xl text-gray-800 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+              {/* Desktop Navigation */}
+              <nav className="hidden lg:flex items-center gap-8">
+                <div className="flex items-center gap-6">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      className="text-gray-700 hover:text-[#4f2e80] font-semibold text-[15px] transition-colors duration-200 relative group"
+                    >
+                      {link.name}
+                      <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#4f2e80] group-hover:w-full transition-all duration-300 rounded-full" />
+                    </a>
+                  ))}
+                </div>
+
+                {/* Desktop CTA Button: Book a Demo */}
+                <motion.a
+                  href={WHATSAPP_DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="relative group overflow-hidden bg-[#4f2e80] hover:bg-[#3f2368] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 flex items-center gap-2.5 shadow-lg shadow-[#4f2e80]/30 cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+                  <Calendar size={16} className="relative z-10 text-white/90" />
+                  <span className="relative z-10">Book a Demo</span>
+                  <ArrowRight
+                    size={15}
+                    className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5"
+                  />
+                </motion.a>
+              </nav>
+
+              {/* Mobile Menu Button */}
+              <motion.button
+                type="button"
+                onClick={() => setIsMenuOpen(true)}
+                whileTap={{ scale: 0.92 }}
+                aria-label="Open menu"
+                aria-expanded={isMenuOpen}
+                className="lg:hidden relative grid h-11 w-11 place-items-center rounded-xl text-gray-800 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+              >
+                <Menu size={26} />
+              </motion.button>
+            </div>
+          </div>
+        </header>
+
+        {/* Static Countdown Timer Strip (Stays pinned with Navbar on scroll) */}
+        <div
+          role="region"
+          aria-label="UAE E-Invoicing Deadline Countdown"
+          className="relative overflow-hidden border-y border-white/10 bg-[#4f2e80] text-white shadow-md"
+          // className="relative overflow-hidden border-y border-white/10 bg-gradient-to-r from-[#1d1033] via-[#4f2e80] to-[#281647] text-white shadow-md"
+        >
+          {/* <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(216,180,254,0.18),transparent_55%)]"
+          /> */}
+
+          <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
+            <p className="text-center text-xs font-semibold tracking-tight text-white/95 sm:text-sm">
+              No e-invoicing provider by 31 March?{" "}
+              <span className="font-extrabold text-white">
+                AED 5,000 fine.
+              </span>
+            </p>
+
+            {/* Split-Tile Scoreboard Countdown */}
+            <div className="flex items-center gap-1.5" aria-live="off">
+              {timerTiles.map((tile) => (
+                <FlipDigitTile
+                  key={tile.label}
+                  label={tile.label}
+                  value={tile.value}
+                />
+              ))}
+            </div>
+
+            <a
+              href={WHATSAPP_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#4f2e80] shadow-sm transition-all duration-200 hover:bg-[#f5f0fc]"
             >
-              <Menu size={26} />
-            </motion.button>
+              <span>WhatsApp Us</span>
+              <ArrowRight
+                size={13}
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </a>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* ===================== Mobile Sidebar Drawer ===================== */}
       <AnimatePresence>
@@ -275,9 +391,11 @@ export default function Navbar() {
 
               {/* Sticky Footer CTA: Book a Demo */}
               <div className="border-t border-gray-100 bg-white px-6 py-5">
-                <motion.button
-                  type="button"
-                  onClick={handleBookDemoClick}
+                <motion.a
+                  href={WHATSAPP_DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
                   whileTap={{ scale: 0.97 }}
                   className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#4f2e80] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#4f2e80]/25 cursor-pointer"
                 >
@@ -288,10 +406,10 @@ export default function Navbar() {
                     size={18}
                     className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
                   />
-                </motion.button>
+                </motion.a>
 
                 <p className="mt-3 text-center text-[11px] tracking-wide text-gray-400">
-                  UAE E-Invoicing & compliance advisory
+                  UAE E-Invoicing &amp; compliance advisory
                 </p>
               </div>
             </motion.aside>

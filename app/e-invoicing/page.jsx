@@ -32,25 +32,26 @@ export default function EInvoicingPage() {
    <>
    <Navbar/>
    <Hero/>
-   <TrustStrip/>
+    <WhatWeDoSection/>
+   {/* <TrustStrip/> */}
    <ReadinessComparisonSection/>
    <TimelineSection/>
-   <WhatWeDoSection/>
+  
    <SolutionCoversSection/>
    <AspPeppolSection/>
-   <ErpComparisonSection/>
+   {/* <ErpComparisonSection/> */}
    <HowItWorksSection/>
    <DemoBookingSection/>
    
    <FaqSection/>
-   <RequirementsSection/>
-   <WhoActsNowSection/>
-   <AspSelectionSection/>
-   <StaffTrainingSection/>
-   <CorporateSolutionsSection/>
-   <PricingSection/>
-   <SupplierReadinessSection/>
-   <DeadlinesSection/>
+   {/* <RequirementsSection/> */}
+   {/* <WhoActsNowSection/> */}
+   {/* <AspSelectionSection/> */}
+   {/* <StaffTrainingSection/> */}
+   {/* <CorporateSolutionsSection/> */}
+   {/* <PricingSection/> */}
+   {/* <SupplierReadinessSection/> */}
+   {/* <DeadlinesSection/> */}
    <Footer/>
    </>
   );

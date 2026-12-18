@@ -23,12 +23,12 @@ const COUNTRY_CODES = [
 ];
 
 const TRUST_PILLS = [
-  "Works with your accredited ASP",
-  "Odoo 17 & older, Dynamics 365 & NetSuite",
-  "Peppol PINT AE ready",
-  "Compliant before your deadline",
-  "200+ Dedicated industry experts around the globe",
-  "2,700+ companies engagements over the past decade",
+  "Dubai-based ERP and e-invoicing implementation team",
+  "Certified on Odoo, Microsoft Dynamics 365 and NetSuite",
+  "We integrate with your accredited ASP (Peppol, 5-corner model)",
+  "Built for the UAE: FTA e-invoicing, VAT and PINT AE format",
+  // "200+ Dedicated industry experts around the globe",
+  // "2,700+ companies engagements over the past decade",
 ];
 
 export default function HeroSection() {
@@ -135,7 +135,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-gray-50 py-12 sm:py-12"
+      className="relative overflow-hidden bg-gray-50 py-12 sm:py-14"
     >
       {/* Subtle architectural grid & soft violet/mint blocks */}
       <div
@@ -151,23 +151,18 @@ export default function HeroSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-white px-4 py-1.5 text-xs font-semibold text-[#4f2e80] shadow-xs">
-            <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
-            <span>Odoo 17 &amp; older, Dynamics 365 &amp; NetSuite</span>
-          </div>
+          
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
+          <h1 className=" text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
             UAE E-Invoicing,{" "}
             <span className="text-[#4f2e80]">Done Right</span>
           </h1>
 
           <p className="mt-2.5 text-base font-bold text-slate-800 sm:text-lg">
-            From Your ERP to Your ASP
+            From Your Software Accounting System to Your ASP
           </p>
 
-          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#4f2e80]/80 sm:text-sm">
-            Packages from AED 8,000
-          </p>
+         
         </motion.div>
 
         {/* Main 2-Column Hero Content */}

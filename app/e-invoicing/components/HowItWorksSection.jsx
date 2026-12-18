@@ -54,13 +54,13 @@ export default function HowItWorksSection({ onBookDemo }) {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative overflow-hidden bg-gray-50 py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
     >
       {/* Subtle ambient glow */}
-      <div
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute top-14 left-1/2 h-60 w-[40rem] -translate-x-1/2 rounded-full bg-[#4f2e80]/[0.04] blur-3xl"
-      />
+      /> */}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header Block */}

@@ -1,38 +1,119 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, Layers, Eye, ArrowUpRight } from "lucide-react";
+import {
+  ClipboardCheck,
+  Handshake,
+  GitBranch,
+  Database,
+  Layers,
+  Rocket,
+  ShieldCheck,
+  GraduationCap,
+  FileCheck2,
+  Activity,
+} from "lucide-react";
 
-const WHAT_WE_DO_CARDS = [
+const SERVICES = [
   {
-    id: "existing-erp",
+    id: "readiness-gap-assessment",
     step: "01",
-    icon: CheckCircle2,
-    tag: "Direct Integration",
-    title: "Already on Odoo, Dynamics 365 or NetSuite?",
+    phase: "assess",
+    phaseLabel: "Assess & Select",
+    icon: ClipboardCheck,
+    title: "Readiness and gap assessment",
     description:
-      "We add compliant e-invoicing to the system you already run.",
-    href: "#book-demo",
+      "Review the client's invoicing processes, systems and data against the PINT AE requirements. Deliver a gap report and a prioritised action plan.",
   },
   {
-    id: "legacy-software",
+    id: "asp-selection-support",
     step: "02",
-    icon: Layers,
-    tag: "Upgrade & Connect",
-    title: "On older or basic software?",
+    phase: "assess",
+    phaseLabel: "Assess & Select",
+    icon: Handshake,
+    title: "Accredited service provider (ASP) selection support",
     description:
-      "Tally, QuickBooks, Zoho or spreadsheets — we move you to a modern ERP that is e-invoicing ready.",
-    href: "#book-demo",
+      "Write the requirements, shortlist providers, score them, review the contract and service levels, and support negotiation.",
   },
   {
-    id: "not-sure",
+    id: "process-redesign",
     step: "03",
-    icon: Eye,
-    tag: "Guided Assessment",
-    title: "Not sure what you need?",
+    phase: "build",
+    phaseLabel: "Build & Go-Live",
+    icon: GitBranch,
+    title: "Process redesign and procedures",
     description:
-      "Start with a free readiness check and we will map it out with you.",
-    href: "#book-demo",
+      "Document invoice-to-cash and purchase-to-pay flows, credit note and correction handling, and the process for rejected invoices.",
+  },
+  {
+    id: "data-field-mapping",
+    step: "04",
+    phase: "build",
+    phaseLabel: "Build & Go-Live",
+    icon: Database,
+    title: "Data and field mapping support",
+    description:
+      "Check customer and supplier master data and map the client's fields to the required invoice fields.",
+  },
+  {
+    id: "integration-oversight",
+    step: "05",
+    phase: "build",
+    phaseLabel: "Build & Go-Live",
+    icon: Layers,
+    title: "System and integration oversight",
+    description:
+      "Manage requirements, vendors and timelines between the client's ERP team and the provider. We do not write code.",
+  },
+  {
+    id: "testing-golive-support",
+    step: "06",
+    phase: "build",
+    phaseLabel: "Build & Go-Live",
+    icon: Rocket,
+    title: "Testing and go-live support",
+    description:
+      "Prepare test scenarios, coordinate user acceptance testing and pilot runs, and set go or no-go criteria.",
+  },
+  {
+    id: "controls-design",
+    step: "07",
+    phase: "assurance",
+    phaseLabel: "Controls & Ongoing",
+    icon: ShieldCheck,
+    title: "Controls design for e-invoicing",
+    description:
+      "Design approvals, segregation of duties, access controls, reconciliations to the ledger and VAT returns, and an audit trail.",
+  },
+  {
+    id: "training-change-management",
+    step: "08",
+    phase: "assurance",
+    phaseLabel: "Controls & Ongoing",
+    icon: GraduationCap,
+    title: "Training and change management",
+    description:
+      "Role-based training for finance, sales, procurement and IT teams.",
+  },
+  {
+    id: "post-golive-controls-review",
+    step: "09",
+    phase: "assurance",
+    phaseLabel: "Controls & Ongoing",
+    icon: FileCheck2,
+    title: "Post-go-live controls review",
+    description:
+      "Independent review of how the process and controls are working, including exception handling and rejection rates. Written report.",
+  },
+  {
+    id: "ongoing-monitoring-support",
+    step: "10",
+    phase: "assurance",
+    phaseLabel: "Controls & Ongoing",
+    icon: Activity,
+    title: "Ongoing monitoring support",
+    description:
+      "Monthly check of exceptions, reconciliations and compliance updates.",
   },
 ];
 
@@ -41,13 +122,13 @@ export default function WhatWeDoSection() {
     <section
       id="solutions"
       aria-labelledby="what-we-do-heading"
-      className="relative overflow-hidden bg-gray-50 py-8 sm:py-12"
+      className="relative overflow-hidden bg-white py-10 sm:py-14"
     >
-      {/* Subtle top-left brand glow */}
-      <div
+      {/* Subtle ambient brand glow */}
+      {/* <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 left-0 h-72 w-72 rounded-full bg-[#4f2e80]/[0.04] blur-3xl"
-      />
+        className="pointer-events-none absolute top-12 left-0 h-72 w-72 rounded-full bg-[#4f2e80]/[0.05] blur-3xl"
+      /> */}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header Block */}
@@ -60,75 +141,65 @@ export default function WhatWeDoSection() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
             <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
-            <span>What we do</span>
+            <span>What we do · 10-Point Scope</span>
           </div>
 
           <h2
             id="what-we-do-heading"
             className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
-            We connect your <span className="text-[#4f2e80]">ERP</span> to your{" "}
-            <span className="text-[#4f2e80]">ASP</span>
+            End-to-end <span className="text-[#4f2e80]">ERP &amp; ASP</span>{" "}
+            advisory
           </h2>
 
           <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
             <strong className="font-semibold text-slate-900">
               Insight Integrators
             </strong>{" "}
-            makes your existing accounting or ERP system e-invoicing compliant.
-            We build and configure the connection between your ERP and your
-            accredited service provider, so invoices are created, validated,
-            cleared and archived in the correct UAE format — automatically,
-            inside the system your team already uses. You keep, or choose, your
-            ASP; we make your ERP speak to it correctly.
+            guides your team from PINT AE gap assessment and ASP selection to
+            go-live controls and ongoing monitoring.
           </p>
         </motion.div>
 
-        {/* 3-Column Scenario Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
-          {WHAT_WE_DO_CARDS.map((card, index) => {
-            const Icon = card.icon;
+        {/* 10-Service Numbered Grid */}
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {SERVICES.map((service, index) => {
+            const Icon = service.icon;
+
             return (
-              <motion.a
-                key={card.id}
-                href={card.href}
-                initial={{ opacity: 0, y: 18 }}
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#4f2e80]/15 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#4f2e80]/35 hover:shadow-lg hover:shadow-[#4f2e80]/[0.08] sm:p-7"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.3, delay: index * 0.03 }}
+                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4f2e80]/40 hover:shadow-md hover:shadow-[#4f2e80]/[0.06]"
               >
                 <div>
-                  {/* Top Row: Circular Violet Icon + Step Pill */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#4f2e80]/20 bg-gradient-to-br from-[#4f2e80]/15 via-[#8b6cc4]/15 to-white text-[#4f2e80] shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                      <Icon size={20} strokeWidth={2} />
-                    </div>
-
-                    <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#4f2e80] ring-1 ring-[#4f2e80]/15">
-                      {card.step} · {card.tag}
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f2e80]/10 text-xs font-extrabold text-[#4f2e80] transition-colors group-hover:bg-[#4f2e80] group-hover:text-white">
+                      {service.step}
                     </span>
+                    <Icon size={16} className="text-[#4f2e80]" />
                   </div>
 
-                  {/* Card Heading & Copy */}
-                  <h3 className="mt-5 text-lg leading-snug font-bold text-slate-900 transition-colors duration-200 group-hover:text-[#4f2e80] sm:text-xl">
-                    {card.title}
+                  <h3 className="mt-3.5 text-sm leading-snug font-bold text-slate-900 group-hover:text-[#4f2e80]">
+                    {service.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                    {card.description}
+                  <p className="mt-1.5 line-clamp-5 text-xs leading-relaxed text-slate-600">
+                    {service.description}
                   </p>
                 </div>
 
-                {/* Subtle Interactive Footer Cue */}
-                {/* <div className="mt-6 flex items-center gap-1.5 text-xs font-semibold text-[#4f2e80]">
-                  <span>Explore path</span>
+                {/* <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-[#4f2e80]">
+                  <span>{service.phaseLabel}</span>
                   <ArrowUpRight
-                    size={14}
+                    size={13}
                     className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </div> */}
-              </motion.a>
+              </motion.div>
             );
           })}
         </div>

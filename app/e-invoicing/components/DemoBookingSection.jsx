@@ -150,7 +150,7 @@ export default function DemoBookingSection() {
     <section
       id="book-demo"
       aria-labelledby="demo-booking-heading"
-      className="relative overflow-hidden bg-white py-8 sm:py-12"
+      className="relative overflow-hidden bg-gray-50 py-8 sm:py-12"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
