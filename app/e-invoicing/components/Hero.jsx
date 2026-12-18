@@ -31,14 +31,7 @@ const TRUST_PILLS = [
   "2,700+ companies engagements over the past decade",
 ];
 
-export default function HeroSection({ onBookDemo }) {
-  const handleReadinessClick = (e) => {
-    if (typeof onBookDemo === "function") {
-      e.preventDefault();
-      onBookDemo();
-    }
-  };
-
+export default function HeroSection() {
   const [formData, setFormData] = useState({
     fullName: "",
     company: "",
@@ -57,6 +50,35 @@ export default function HeroSection({ onBookDemo }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Fires conversion events to GTM (dataLayer), GA4 (gtag), and Meta Pixel (fbq)
+  const fireFormSubmitEvent = (erpSystem) => {
+    if (typeof window === "undefined") return;
+
+    // 1. Google Tag Manager (dataLayer)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "form_submission",
+      form_name: "hero_book_free_demo",
+      erp_system: erpSystem,
+    });
+
+    // 2. Google Analytics 4 direct (if gtag is loaded)
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        form_name: "hero_book_free_demo",
+        erp_system: erpSystem,
+      });
+    }
+
+    // 3. Meta / Facebook Pixel (if fbq is loaded)
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead", {
+        content_name: "hero_book_free_demo",
+        erp_system: erpSystem,
+      });
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -68,6 +90,8 @@ export default function HeroSection({ onBookDemo }) {
       return;
     }
 
+    const selectedSystem = formData.system;
+
     try {
       await fetch(GOOGLE_SHEET_URL, {
         method: "POST",
@@ -77,6 +101,9 @@ export default function HeroSection({ onBookDemo }) {
         },
         body: JSON.stringify(formData),
       });
+
+      // Fire tracking event after successful submission
+      fireFormSubmitEvent(selectedSystem);
 
       setSubmitted(true);
       setFormData({
@@ -130,7 +157,8 @@ export default function HeroSection({ onBookDemo }) {
           </div>
 
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
-            UAE E-Invoicing, <span className="text-[#4f2e80]">Done Right</span>
+            UAE E-Invoicing,{" "}
+            <span className="text-[#4f2e80]">Done Right</span>
           </h1>
 
           <p className="mt-2.5 text-base font-bold text-slate-800 sm:text-lg">
@@ -151,7 +179,7 @@ export default function HeroSection({ onBookDemo }) {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="flex flex-col space-y-6 lg:col-span-7"
           >
-            {/* Hero Image Container (matches previous diagram card dimensions) */}
+            {/* Hero Image Container */}
             <div className="relative w-full overflow-hidden rounded-2xl border border-[#4f2e80]/12 bg-white shadow-xl shadow-[#4f2e80]/[0.06] sm:h-[235px]">
               <img
                 src="/e-invoicing/hero.png"
@@ -185,17 +213,16 @@ export default function HeroSection({ onBookDemo }) {
                 </span>
               </a>
 
-              <a
-                href="#book-demo"
-                onClick={handleReadinessClick}
+              <button
                 type="button"
+                onClick={scrollToReadiness}
                 className="group inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-[#4f2e80]/40 hover:text-[#4f2e80] cursor-pointer"
               >
                 <span>Get My Free E-Invoicing Readiness Check</span>
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-[#4f2e80] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={14} />
                 </span>
-              </a>
+              </button>
             </div>
 
             {/* 2x2 Trust Checklist */}
@@ -238,11 +265,10 @@ export default function HeroSection({ onBookDemo }) {
                     <Check size={20} />
                   </div>
                   <h3 className="mt-3 text-base font-bold text-slate-900">
-                    Demo Request Received
+                    Thank you.
                   </h3>
                   <p className="mt-1 text-xs text-slate-600">
-                    Our UAE e-invoicing specialists will reach out within 1
-                    business day.
+                    Our e-invoicing specialist will contact you within one business day. For a faster response, message us on WhatsApp.
                   </p>
                   <button
                     type="button"

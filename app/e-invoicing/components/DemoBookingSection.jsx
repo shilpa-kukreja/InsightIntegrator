@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
   Clock,
   ShieldCheck,
   PhoneCall,
+  X,
 } from "lucide-react";
 
-const GOOGLE_SHEET_URL = process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL;
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzgWyH3kpGAIPs9Hpxkzm0BdJ1H4zHpQkKPy1yGgp8oZnMRxiYRIBfzWctrouyAfMrjZA/exec";
 
 const DEMO_BENEFITS = [
   "A 15–30 minute call, not a sales pitch",
@@ -45,12 +46,54 @@ export default function DemoBookingSection() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  // Close popup on ESC key
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setShowPopup(false);
+    };
+    if (showPopup) {
+      window.addEventListener("keydown", onKeyDown);
+    }
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showPopup]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  // Fires conversion events to GTM (dataLayer), GA4 (gtag), and Meta Pixel (fbq)
+  const fireFormSubmitEvent = (erpSystem) => {
+    if (typeof window === "undefined") return;
+
+    // 1. Google Tag Manager (dataLayer)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "form_submission",
+      form_name: "demo_booking_section",
+      erp_system: erpSystem,
+    });
+
+    // 2. Google Analytics 4 direct (if gtag is loaded)
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        form_name: "demo_booking_section",
+        erp_system: erpSystem,
+      });
+    }
+
+    // 3. Meta / Facebook Pixel (if fbq is loaded)
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead", {
+        content_name: "demo_booking_section",
+        erp_system: erpSystem,
+      });
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -63,6 +106,9 @@ export default function DemoBookingSection() {
       setIsSubmitting(false);
       return;
     }
+
+    const selectedSystem = formData.system;
+    const userName = formData.fullName;
 
     try {
       await fetch(GOOGLE_SHEET_URL, {
@@ -77,7 +123,12 @@ export default function DemoBookingSection() {
         }),
       });
 
+      // Fire tracking event after successful submission
+      fireFormSubmitEvent(selectedSystem);
+
+      setSubmittedName(userName);
       setSubmitted(true);
+      setShowPopup(true);
       setFormData({
         fullName: "",
         company: "",
@@ -189,8 +240,7 @@ export default function DemoBookingSection() {
                     Free Demo Request Confirmed
                   </h4>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    Thank you, {formData.fullName || "there"}. Our UAE
-                    e-invoicing team will respond within one business day.
+                    Thank you, {submittedName || "there"}. Our e-invoicing specialist will contact you within one business day. For a faster response, message us on WhatsApp.
                   </p>
                   <button
                     type="button"
@@ -367,12 +417,12 @@ export default function DemoBookingSection() {
                     <PhoneCall size={12} className="text-[#4f2e80]" />
                     <span>Or WhatsApp us on</span>
                     <a
-                      href="https://wa.me/971585600903?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20free%20demo."
+                      href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20free%20demo."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-[#4f2e80] hover:underline"
                     >
-                      +971 58 560 0903
+                      +971526806400
                     </a>
                   </p>
                 </form>
@@ -381,6 +431,78 @@ export default function DemoBookingSection() {
           </motion.div>
         </div>
       </div>
+
+      {/* Confirmation Popup Modal */}
+      <AnimatePresence>
+        {showPopup && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowPopup(false)}
+              className="absolute inset-0 bg-[#1a0f2b]/50 backdrop-blur-sm"
+            />
+
+            {/* Modal Card */}
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="demo-popup-title"
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 w-full max-w-md rounded-2xl border border-[#4f2e80]/15 bg-white p-6 text-center shadow-2xl sm:p-7"
+            >
+              <button
+                type="button"
+                onClick={() => setShowPopup(false)}
+                aria-label="Close popup"
+                className="absolute top-4 right-4 grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-[#4f2e80] hover:text-white cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#4f2e80] text-white shadow-lg shadow-[#4f2e80]/30">
+                <Check size={24} strokeWidth={2.5} />
+              </div>
+
+              <h3
+                id="demo-popup-title"
+                className="mt-4 text-xl font-extrabold text-slate-900"
+              >
+                Thank You, {submittedName || "there"}!
+              </h3>
+
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                Our e-invoicing specialist will contact you within one business day. For a faster response, message us on WhatsApp.
+              </p>
+
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+                <a
+                  href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20just%20submitted%20a%20demo%20request%20and%20would%20like%20to%20connect."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#4f2e80] px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-[#4f2e80]/20 transition hover:bg-[#3f2368] sm:text-sm"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <ArrowUpRight size={14} />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setShowPopup(false)}
+                  className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-[#4f2e80]/40 hover:text-[#4f2e80] sm:text-sm cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

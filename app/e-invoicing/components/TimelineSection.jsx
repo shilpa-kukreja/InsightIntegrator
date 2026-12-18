@@ -280,10 +280,10 @@ export default function TimelineSection({ onBookDemo }) {
               <p className="text-center text-[11px] text-slate-500 sm:text-left lg:text-right">
                 or call{" "}
                 <a
-                  href="tel:+971585600903"
+                  href="tel:+971526806400"
                   className="font-semibold text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-[#4f2e80]"
                 >
-                  +971 58 560 0903
+                  +971526806400
                 </a>{" "}
                 ·{" "}
                 <a
