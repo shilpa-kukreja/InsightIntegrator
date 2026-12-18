@@ -24,7 +24,7 @@ const COUNTRY_CODES = [
 
 const TRUST_PILLS = [
   "Dubai-based ERP and e-invoicing implementation team",
-  "Certified on Odoo, Microsoft Dynamics 365 and NetSuite",
+  "Certified on major accounting software including Microsoft, Oracle and SAP",
   "We integrate with your accredited ASP (Peppol, 5-corner model)",
   "Built for the UAE: FTA e-invoicing, VAT and PINT AE format",
   // "200+ Dedicated industry experts around the globe",
@@ -159,7 +159,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-2.5 text-base font-bold text-slate-800 sm:text-lg">
-            From Your Software Accounting System to Your ASP
+            From Your Accounting System to Your ASP
           </p>
 
          

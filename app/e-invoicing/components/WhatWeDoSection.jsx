@@ -31,33 +31,33 @@ const SERVICES = [
     phase: "assess",
     phaseLabel: "Assess & Select",
     icon: Handshake,
-    title: "Accredited service provider (ASP) selection support",
+    title: "⁠ASP onboarding",
     description:
       "Write the requirements, shortlist providers, score them, review the contract and service levels, and support negotiation.",
   },
-  {
-    id: "process-redesign",
-    step: "03",
-    phase: "build",
-    phaseLabel: "Build & Go-Live",
-    icon: GitBranch,
-    title: "Process redesign and procedures",
-    description:
-      "Document invoice-to-cash and purchase-to-pay flows, credit note and correction handling, and the process for rejected invoices.",
-  },
-  {
-    id: "data-field-mapping",
-    step: "04",
-    phase: "build",
-    phaseLabel: "Build & Go-Live",
-    icon: Database,
-    title: "Data and field mapping support",
-    description:
-      "Check customer and supplier master data and map the client's fields to the required invoice fields.",
-  },
+  // {
+  //   id: "process-redesign",
+  //   step: "03",
+  //   phase: "build",
+  //   phaseLabel: "Build & Go-Live",
+  //   icon: GitBranch,
+  //   title: "Process redesign and procedures",
+  //   description:
+  //     "Document invoice-to-cash and purchase-to-pay flows, credit note and correction handling, and the process for rejected invoices.",
+  // },
+  // {
+  //   id: "data-field-mapping",
+  //   step: "04",
+  //   phase: "build",
+  //   phaseLabel: "Build & Go-Live",
+  //   icon: Database,
+  //   title: "Data and field mapping support",
+  //   description:
+  //     "Check customer and supplier master data and map the client's fields to the required invoice fields.",
+  // },
   {
     id: "integration-oversight",
-    step: "05",
+    step: "03",
     phase: "build",
     phaseLabel: "Build & Go-Live",
     icon: Layers,
@@ -67,7 +67,7 @@ const SERVICES = [
   },
   {
     id: "testing-golive-support",
-    step: "06",
+    step: "04",
     phase: "build",
     phaseLabel: "Build & Go-Live",
     icon: Rocket,
@@ -77,7 +77,7 @@ const SERVICES = [
   },
   {
     id: "controls-design",
-    step: "07",
+    step: "05",
     phase: "assurance",
     phaseLabel: "Controls & Ongoing",
     icon: ShieldCheck,
@@ -87,7 +87,7 @@ const SERVICES = [
   },
   {
     id: "training-change-management",
-    step: "08",
+    step: "06",
     phase: "assurance",
     phaseLabel: "Controls & Ongoing",
     icon: GraduationCap,
@@ -97,7 +97,7 @@ const SERVICES = [
   },
   {
     id: "post-golive-controls-review",
-    step: "09",
+    step: "07",
     phase: "assurance",
     phaseLabel: "Controls & Ongoing",
     icon: FileCheck2,
@@ -107,13 +107,13 @@ const SERVICES = [
   },
   {
     id: "ongoing-monitoring-support",
-    step: "10",
+    step: "08",
     phase: "assurance",
     phaseLabel: "Controls & Ongoing",
     icon: Activity,
-    title: "Ongoing monitoring support",
+    title: "AMC and priority support",
     description:
-      "Monthly check of exceptions, reconciliations and compliance updates.",
+      "Annual maintenance and help whenever you need it.",
   },
 ];
 
@@ -162,7 +162,7 @@ export default function WhatWeDoSection() {
         </motion.div>
 
         {/* 10-Service Numbered Grid */}
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service, index) => {
             const Icon = service.icon;
 
@@ -180,14 +180,14 @@ export default function WhatWeDoSection() {
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#4f2e80]/10 text-xs font-extrabold text-[#4f2e80] transition-colors group-hover:bg-[#4f2e80] group-hover:text-white">
                       {service.step}
                     </span>
-                    <Icon size={16} className="text-[#4f2e80]" />
+                    {/* <Icon size={16} className="text-[#4f2e80]" /> */}
                   </div>
 
                   <h3 className="mt-3.5 text-sm leading-snug font-bold text-slate-900 group-hover:text-[#4f2e80]">
                     {service.title}
                   </h3>
 
-                  <p className="mt-1.5 line-clamp-5 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1.5 line-clamp-6 text-xs leading-relaxed text-slate-600">
                     {service.description}
                   </p>
                 </div>

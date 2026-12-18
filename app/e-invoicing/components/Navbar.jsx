@@ -166,7 +166,7 @@ export default function Navbar() {
     { name: "Solutions", href: "#solutions" },
     { name: "How It Works", href: "#how-it-works" },
     { name: "FAQ", href: "#faq" },
-    { name: "Company", href: "#company", hasDropdown: true },
+    { name: "Visit Website", href: "#company", hasDropdown: true },
   ];
 
   const timerTiles = [
@@ -327,9 +327,9 @@ export default function Navbar() {
         >
           <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
             <p className="text-center text-xs font-semibold tracking-tight text-white/95 sm:text-sm">
-              No e-invoicing provider by 31 March?{" "}
+              NO E-INVOICING by 31 March?{" "}
               <span className="font-extrabold text-white">
-                AED 5,000 fine.
+                Up to AED 50,000 fine
               </span>
             </p>
 
