@@ -15,31 +15,31 @@ const PROCESS_STEPS = [
   {
     step: "01",
     icon: ClipboardCheck,
-    title: "Free readiness check",
+    title: "Pre-implementation",
     description:
-      "Fifteen to thirty minutes. We confirm your phase, your deadline, your current system and your ASP position.",
+      "Readiness assessment, ASP selection and process redesign. We confirm your phase, your deadline and your current system, then recommend the right ERP and ASP setup.",
   },
   {
     step: "02",
     icon: Compass,
-    title: "Solution and scope",
+    title: "Implementation",
     description:
-      "We recommend the right ERP and ASP setup, with a clear timeline and a fixed scope.",
+      "Data mapping, system integration, testing and go-live. We build the ERP-to-ASP connection, map your tax data, validate with test invoices and switch you live.",
   },
   {
     step: "03",
     icon: Wrench,
-    title: "Integration and testing",
+    title: "Post-implementation",
     description:
-      "We build the ERP-to-ASP connection, map your tax data, and validate against the ASP with test invoices.",
+      "Training, controls review and ongoing monitoring. We train your team, review your controls and stay on for support.",
   },
-  {
-    step: "04",
-    icon: Rocket,
-    title: "Go-live and support",
-    description:
-      "We train your team, switch you to live compliant invoicing, and stay on for support.",
-  },
+  // {
+  //   step: "04",
+  //   icon: Rocket,
+  //   title: "Go-live and support",
+  //   description:
+  //     "We train your team, switch you to live compliant invoicing, and stay on for support.",
+  // },
 ];
 
 export default function HowItWorksSection({ onBookDemo }) {
@@ -99,7 +99,7 @@ export default function HowItWorksSection({ onBookDemo }) {
             className="pointer-events-none absolute top-5 bottom-8 left-5 w-[2px] bg-gradient-to-b from-[#4f2e80]/30 via-[#4f2e80]/15 to-transparent sm:hidden"
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {PROCESS_STEPS.map((item, index) => {
               const Icon = item.icon;
               return (
