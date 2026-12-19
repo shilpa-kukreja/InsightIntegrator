@@ -253,7 +253,7 @@ export default function Header() {
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-[#4f2e80] shadow-sm">
                       <MapPin size={16} />
                     </span>
-                    Dubai, UAE
+                    Meydan Grandstand, Nad Al Sheba Dubai, United Arab Emirates
                   </div>
                 </motion.div>
               </motion.nav>

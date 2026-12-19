@@ -70,7 +70,7 @@ export default function SolutionCoversSection() {
         className="pointer-events-none absolute right-0 bottom-10 h-72 w-72 rounded-full bg-[#4f2e80]/[0.05] blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header Block */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -79,14 +79,14 @@ export default function SolutionCoversSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
             <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
             <span>What the solution covers</span>
-          </div>
+          </div> */}
 
           <h2
             id="solution-covers-heading"
-            className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
+            className=" text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
             Everything needed to make your invoicing compliant,{" "}
             <span className="text-[#4f2e80]">end to end</span>

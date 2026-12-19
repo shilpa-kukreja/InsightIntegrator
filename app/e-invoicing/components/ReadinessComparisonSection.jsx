@@ -29,7 +29,7 @@ export default function ReadinessComparisonSection() {
       {/* Subtle top/bottom section glow */}
       
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header Block */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -38,10 +38,10 @@ export default function ReadinessComparisonSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#4f2e80]/[0.04] px-3.5 py-1 text-xs font-semibold text-[#4f2e80]">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#4f2e80]/[0.04] px-3.5 py-1 text-xs font-semibold text-[#4f2e80]">
             <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
             <span>Is your business ready?</span>
-          </div>
+          </div> */}
 
           <h2
             id="readiness-heading"

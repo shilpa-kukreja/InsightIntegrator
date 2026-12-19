@@ -116,7 +116,7 @@ export default function FaqSection({ onBookDemo }) {
         className="pointer-events-none absolute top-14 left-1/2 h-52 w-[38rem] -translate-x-1/2 rounded-full bg-[#4f2e80]/[0.04] blur-3xl"
       /> */}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Compact Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -125,10 +125,10 @@ export default function FaqSection({ onBookDemo }) {
           transition={{ duration: 0.4 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3 py-1 text-xs font-semibold text-[#4f2e80]">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3 py-1 text-xs font-semibold text-[#4f2e80]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4f2e80]" />
             <span>FAQ · 14 Questions</span>
-          </div>
+          </div> */}
 
           <h2
             id="faq-heading"
@@ -234,7 +234,7 @@ export default function FaqSection({ onBookDemo }) {
             </a>
 
             <a
-              href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20have%20a%20question%20about%20UAE%20E-Invoicing."
+              href="https://wa.me/971526806400?text=Hello%2C%20I%27m%20interested%20in%20your%20UAE%20E-Invoicing.%20Please%20share%20your%20pricing%20plans%20and%20subscription%20details.%20With%20the%20compliance%20deadline%20approaching%2C%20I%27d%20appreciate%20a%20quick%20response."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#4f2e80]/20 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-[#4f2e80] hover:text-[#4f2e80]"

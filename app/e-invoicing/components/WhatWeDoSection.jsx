@@ -130,7 +130,7 @@ export default function WhatWeDoSection() {
         className="pointer-events-none absolute top-12 left-0 h-72 w-72 rounded-full bg-[#4f2e80]/[0.05] blur-3xl"
       /> */}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header Block */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -139,14 +139,14 @@ export default function WhatWeDoSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
             <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
             <span>What we do · 10-Point Scope</span>
-          </div>
+          </div> */}
 
           <h2
             id="what-we-do-heading"
-            className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
+            className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
             End-to-end <span className="text-[#4f2e80]">ERP &amp; ASP</span>{" "}
             advisory
@@ -187,7 +187,7 @@ export default function WhatWeDoSection() {
                     {service.title}
                   </h3>
 
-                  <p className="mt-1.5 line-clamp-6 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1.5 line-clamp-6 text-[14px] leading-relaxed text-slate-600">
                     {service.description}
                   </p>
                 </div>

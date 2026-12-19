@@ -62,7 +62,7 @@ export default function HowItWorksSection({ onBookDemo }) {
         className="pointer-events-none absolute top-14 left-1/2 h-60 w-[40rem] -translate-x-1/2 rounded-full bg-[#4f2e80]/[0.04] blur-3xl"
       /> */}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header Block */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -71,14 +71,14 @@ export default function HowItWorksSection({ onBookDemo }) {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
+          {/* <div className="inline-flex items-center gap-2 rounded-full border border-[#4f2e80]/15 bg-[#faf8fd] px-3.5 py-1 text-xs font-semibold text-[#4f2e80] shadow-2xs">
             <span className="h-2 w-2 rounded-full bg-[#4f2e80]" />
             <span>How it works</span>
-          </div>
+          </div> */}
 
           <h2
             id="how-it-works-heading"
-            className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
+            className=" text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
             From a free readiness check to{" "}
             <span className="text-[#4f2e80]">compliant invoicing</span>
@@ -174,7 +174,7 @@ export default function HowItWorksSection({ onBookDemo }) {
                 </a>
 
                 <a
-                  href="https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20free%20readiness%20call."
+                  href="https://wa.me/971526806400?text=Hello%2C%20I%27m%20interested%20in%20your%20UAE%20E-Invoicing.%20Please%20share%20your%20pricing%20plans%20and%20subscription%20details.%20With%20the%20compliance%20deadline%20approaching%2C%20I%27d%20appreciate%20a%20quick%20response."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#4f2e80]/20 bg-white px-5 py-3 text-xs font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-[#4f2e80] hover:text-[#4f2e80] sm:w-auto sm:text-sm"

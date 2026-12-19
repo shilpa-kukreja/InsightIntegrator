@@ -152,7 +152,7 @@ export default function DemoBookingSection() {
       aria-labelledby="demo-booking-heading"
       className="relative overflow-hidden bg-gray-50 py-8 sm:py-12"
     >
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Value Proposition & 4 Checklist Items */}
           <motion.div
@@ -264,7 +264,6 @@ export default function DemoBookingSection() {
                         id="demo-fullname"
                         name="fullName"
                         type="text"
-                        required
                         placeholder="Your name"
                         value={formData.fullName}
                         onChange={handleChange}
@@ -277,7 +276,7 @@ export default function DemoBookingSection() {
                         htmlFor="demo-company"
                         className="block text-xs font-semibold text-slate-700"
                       >
-                        Company
+                        Company <span className="text-red-500">*</span>
                       </label>
                       <input
                         id="demo-company"
@@ -298,7 +297,7 @@ export default function DemoBookingSection() {
                         htmlFor="demo-email"
                         className="block text-xs font-semibold text-slate-700"
                       >
-                        Work email
+                        Work email <span className="text-red-500">*</span>
                       </label>
                       <input
                         id="demo-email"
@@ -317,7 +316,7 @@ export default function DemoBookingSection() {
                         htmlFor="demo-phone"
                         className="block text-xs font-semibold text-slate-700"
                       >
-                        Phone
+                        Phone <span className="text-red-500">*</span>
                       </label>
                       <div className="mt-1.5 flex overflow-hidden rounded-lg border border-slate-200 bg-white transition focus-within:border-[#4f2e80] focus-within:ring-2 focus-within:ring-[#4f2e80]/15">
                         <select

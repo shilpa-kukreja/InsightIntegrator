@@ -16,7 +16,8 @@ import ContactPopup from "../../components/landingcomponents/ContactPopup";
 import Link from "next/link";
 
 const WHATSAPP_DEMO_URL =
-  "https://wa.me/971526806400?text=Hello%20Insight%20Integrators,%20I%20would%20like%20to%20book%20a%20UAE%20E-Invoicing%20demo.";
+  "https://wa.me/971526806400?text=Hello%2C%20I%27m%20interested%20in%20your%20UAE%20E-Invoicing.%20Please%20share%20your%20pricing%20plans%20and%20subscription%20details.%20With%20the%20compliance%20deadline%20approaching%2C%20I%27d%20appreciate%20a%20quick%20response.";
+
 
 const COMPANY_LINKS = [
   { name: "About Us", href: "https://insightintegrators.ae/about" },
@@ -536,7 +537,7 @@ export default function Navbar() {
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white text-[#4f2e80] shadow-sm">
                       <MapPin size={16} />
                     </span>
-                    Dubai, UAE
+                    Meydan Grandstand, Nad Al Sheba Dubai, United Arab Emirates
                   </div>
                 </motion.div>
               </motion.nav>
