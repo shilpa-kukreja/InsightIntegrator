@@ -62,7 +62,7 @@ export default function SolutionCoversSection() {
     <section
       id="solutions"
       aria-labelledby="solution-covers-heading"
-      className="relative overflow-hidden bg-white py-8 sm:py-12"
+      className="relative overflow-hidden bg-gray-50 py-8 sm:py-12"
     >
       {/* Subtle decorative violet glow */}
       <div
