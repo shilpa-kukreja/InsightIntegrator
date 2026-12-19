@@ -135,7 +135,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-gray-50 py-12 sm:py-14"
+      className="relative overflow-hidden bg-gray-50 py-12 sm:py-8"
     >
       {/* Subtle architectural grid & soft violet/mint blocks */}
       <div
@@ -184,14 +184,30 @@ export default function HeroSection() {
             </div>
 
             {/* Value Proposition Paragraph */}
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-              The UAE is moving to mandatory e-invoicing. We make your{" "}
-              <strong className="font-semibold text-slate-900">
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-[14px]">
+              The way UAE businesses issue and receive invoices is undergoing its biggest shift since the introduction of VAT. Under the Ministry of Finance (MoF) and Federal Tax Authority (FTA) mandate, standard PDFs, Word documents, and scanned invoices sent by email will no longer be legally compliant for B2B and B2G transactions.{" "}
+              {/* <strong className="font-semibold text-slate-900">
                 Odoo, Dynamics 365 or NetSuite
-              </strong>{" "}
-              system issue and clear compliant e-invoices through your
-              accredited ASP — ready before your deadline, with no disruption to
-              how you bill today.
+              </strong>{" "} */}
+             
+            </p>
+
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-[14px]">
+              Every UAE business—whether VAT-registered or not—must transition to structured, machine-readable XML e-invoices transmitted exclusively through an Accredited Service Provider (ASP).
+
+              {/* <strong className="font-semibold text-slate-900">
+                Odoo, Dynamics 365 or NetSuite
+              </strong>{" "} */}
+             
+            </p>
+
+
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-[14px]">
+               With the voluntary pilot already underway and Phase 1 mandatory go-live starting 1 January 2027, the window to prepare is closing fast. Migrating your ERP, mapping 51 mandatory data fields, and onboarding with an approved ASP takes months—not days. Waiting until the last minute risks operational bottlenecks, delayed payments, and steep regulatory fines under Cabinet Decision No. 173 of 2026
+              {/* <strong className="font-semibold text-slate-900">
+                Odoo, Dynamics 365 or NetSuite
+              </strong>{" "} */}
+             
             </p>
 
             {/* Primary & Secondary Action Buttons */}
@@ -208,7 +224,7 @@ export default function HeroSection() {
                 </span>
               </a>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={scrollToReadiness}
                 className="group inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-[#4f2e80]/40 hover:text-[#4f2e80] cursor-pointer"
@@ -217,11 +233,11 @@ export default function HeroSection() {
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-[#4f2e80] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={14} />
                 </span>
-              </button>
+              </button> */}
             </div>
 
             {/* 2x2 Trust Checklist */}
-            <div className="grid grid-cols-1 gap-x-6 gap-y-2 pt-1 sm:grid-cols-2">
+            {/* <div className="grid grid-cols-1 gap-x-6 gap-y-2 pt-1 sm:grid-cols-2">
               {TRUST_PILLS.map((item) => (
                 <div
                   key={item}
@@ -235,7 +251,7 @@ export default function HeroSection() {
                   <span>{item}</span>
                 </div>
               ))}
-            </div>
+            </div> */}
           </motion.div>
 
           {/* Right Column: Book a Free Demo Form Card */}

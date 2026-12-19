@@ -10,32 +10,24 @@ import {
 
 const TIMELINE_PHASES = [
   {
-    id: "pilot",
-    who: "Pilot / voluntary — any business meeting the technical requirements",
-    aspBy: "—",
-    mandatoryFrom: "Open since 1 July 2026",
-    badge: "Active",
-    highlighted: false,
-  },
-  {
-    id: "rev-50m-plus",
-    who: "Revenue AED 50 million or more",
-    aspBy: "30 October 2026",
+    id: "large-businesses",
+    who: "Large Businesses (Revenue ≥ AED 50M)",
+    aspBy: "ASP appointment deadline has passed — immediate action required",
     mandatoryFrom: "1 January 2027",
-    badge: "Next Up",
+    badge: "Immediate Action",
     highlighted: true,
   },
   {
-    id: "rev-under-50m",
-    who: "Revenue below AED 50 million",
+    id: "smes",
+    who: "SMEs (Revenue < AED 50M)",
     aspBy: "31 March 2027",
     mandatoryFrom: "1 July 2027",
-    badge: null,
+    badge: "Upcoming",
     highlighted: false,
   },
   {
-    id: "government",
-    who: "Government entities",
+    id: "government-entities",
+    who: "Government Entities (B2G)",
     aspBy: "31 March 2027",
     mandatoryFrom: "1 October 2027",
     badge: null,
@@ -104,7 +96,7 @@ export default function TimelineSection({ onBookDemo }) {
                   Appoint an ASP by
                 </th>
                 <th className="px-6 py-4 text-xs font-bold tracking-wide text-slate-800 uppercase">
-                  Mandatory from
+                  Go-Live / Mandatory from
                 </th>
               </tr>
             </thead>
@@ -190,7 +182,7 @@ export default function TimelineSection({ onBookDemo }) {
                 )}
               </div>
 
-              <div className="mt-3.5 grid grid-cols-2 gap-3 rounded-xl bg-white/80 p-3 ring-1 ring-[#4f2e80]/10">
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5 rounded-xl bg-white/80 p-3 ring-1 ring-[#4f2e80]/10 sm:grid-cols-2">
                 <div>
                   <span className="block text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                     Appoint ASP by
@@ -201,7 +193,7 @@ export default function TimelineSection({ onBookDemo }) {
                 </div>
                 <div>
                   <span className="block text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                    Mandatory from
+                    Go-Live / Mandatory from
                   </span>
                   <span className="mt-0.5 block text-xs font-bold text-slate-800">
                     {phase.mandatoryFrom}
@@ -230,7 +222,7 @@ export default function TimelineSection({ onBookDemo }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45, delay: 0.12 }}
-          className="mt-8 rounded-2xl border border-[#4f2e80]/15 bg-gradient-to-r from-[#f5f0fc] via-[#faf8fd] to-[#efe9fa] p-6 shadow-md shadow-[#4f2e80]/[0.05] sm:p-7"
+          className="mt-8 rounded-2xl border border-[#4f2e80]/15 bg-gradient-to-r from-[#f5f0fc] via-[#faf8fd] to-[#efe9fa] p-6 shadow-md shadow-[#4f2e80]/[0.05] sm:p-5"
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             {/* Left Prompt Copy */}

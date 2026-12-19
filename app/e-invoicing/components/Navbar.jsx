@@ -179,10 +179,10 @@ export default function Navbar() {
   return (
     <>
       {/* ===================== Sticky Header + Countdown Bar ===================== */}
-      <div className="sticky top-0 z-50">
-        {/* Main Header */}
+      <div className="sticky top-0 z-50 overflow-visible">
+        {/* Main Header (above countdown strip so dropdown never clips behind it) */}
         <header
-          className={`transition-all duration-300 ${
+          className={`relative z-30 overflow-visible transition-all duration-300 ${
             isScrolled
               ? "bg-white/95 backdrop-blur-md shadow-2xl shadow-[#4f2e80]/5 border-b border-gray-100"
               : "bg-white shadow-lg"
@@ -246,13 +246,15 @@ export default function Navbar() {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: 6 }}
                               transition={{ duration: 0.18 }}
-                              className="absolute left-0 top-full pt-2 w-48 z-50"
+                              className="absolute left-0 top-full pt-2 w-48 z-[70]"
                             >
                               <div className="rounded-xl border border-[#4f2e80]/12 bg-white py-2 shadow-xl shadow-[#4f2e80]/10">
                                 {COMPANY_LINKS.map((item) => (
-                                  <Link
+                                  <a
                                     key={item.name}
                                     href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     role="menuitem"
                                     onClick={() =>
                                       setIsCompanyOpenDesktop(false)
@@ -264,7 +266,7 @@ export default function Navbar() {
                                       size={13}
                                       className="opacity-60"
                                     />
-                                  </Link>
+                                  </a>
                                 ))}
                               </div>
                             </motion.div>
@@ -323,7 +325,7 @@ export default function Navbar() {
         <div
           role="region"
           aria-label="UAE E-Invoicing Deadline Countdown"
-          className="relative overflow-hidden border-y border-white/10 bg-[#4f2e80] text-white shadow-md"
+          className="relative z-10 overflow-hidden border-y border-white/10 bg-[#4f2e80] text-white shadow-md"
         >
           <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
             <p className="text-center text-xs font-semibold tracking-tight text-white/95 sm:text-sm">
@@ -461,15 +463,17 @@ export default function Navbar() {
                             >
                               <div className="my-1 space-y-1 border-l-2 border-[#4f2e80]/20 pl-3">
                                 {COMPANY_LINKS.map((item) => (
-                                  <Link
+                                  <a
                                     key={item.name}
                                     href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     onClick={closeMenu}
                                     className="flex items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
                                   >
                                     <span>{item.name}</span>
                                     <ArrowRight size={14} />
-                                  </Link>
+                                  </a>
                                 ))}
                               </div>
                             </motion.div>
