@@ -200,7 +200,7 @@ export default function Navbar() {
                 <Link href="/" className="flex items-center gap-3">
                   <div>
                     <img
-                      src="/logo/logo.png"
+                      src="/logo/Logo.png"
                       alt="Insights Integrators"
                       className="w-32"
                     />

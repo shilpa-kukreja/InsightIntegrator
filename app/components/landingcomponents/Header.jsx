@@ -135,7 +135,7 @@ export default function Header() {
                 </div>
               </div> */}
          <Link href="/" className="flex items-center gap-3"><div>
-                <img src="/landingimages/image/logo.png" alt="CA Firm" className="w-32" />
+                <img src="/logo/Logo.png" alt="CA Firm" className="w-32" />
               </div></Link>
             </motion.div>
 

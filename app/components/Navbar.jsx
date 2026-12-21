@@ -740,7 +740,7 @@ const Navbar = () => {
             <Link href="/" className="relative z-10 flex-shrink-0 group">
               <div className="flex items-center gap-2">
                 <img
-                  src="/logo/logo.png"
+                  src="/logo/Logo.png"
                   alt="Insight Integrators Logo"
                   className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
                 />

@@ -131,7 +131,7 @@ const organizationSchema = {
   "url": "https://www.insightintegrators.ae",
   "telephone": "+971526806400",
   "email": "info@insightintegrators.ae",
-  "logo": "https://www.insightintegrators.ae/logo.png",
+  "logo": "https://www.insightintegrators.ae/Logo.png",
   "sameAs": [
     "https://www.linkedin.com/company/insight-integrators"
   ]
