@@ -995,7 +995,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between px-4 pt-5 pb-4 border-b border-gray-100">
           <Link href="/" onClick={closeMobileMenu} className="flex items-center">
             <img
-              src="/logo/logo.png"
+              src="/logo/Logo.png"
               alt="Insight Integrators"
               className="h-9 w-auto object-contain"
             />
