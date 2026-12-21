@@ -397,7 +397,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
                 <Link href="/" onClick={closeMenu} className="flex items-center">
                   <img
-                    src="/logo/logos.png"
+                    src="/logo/Logo.png"
                     alt="Insights Integrators"
                     className="w-28"
                   />

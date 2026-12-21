@@ -978,7 +978,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-40 transition-all duration-300 lg:hidden ${isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
+        className={`fixed inset-0 bg-black/50 backdrop-blur-md z-40 transition-all duration-300 lg:hidden ${isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
           }`}
         onClick={closeMobileMenu}
       />
@@ -991,7 +991,38 @@ const Navbar = () => {
       >
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4f2d80] via-[#6b4ca8] to-[#4f2d80]"></div>
 
-        <div className="flex flex-col h-full pt-20 pb-6 px-4 overflow-y-auto">
+        {/* Top Logo Header */}
+        <div className="flex items-center justify-between px-4 pt-5 pb-4 border-b border-gray-100">
+          <Link href="/" onClick={closeMobileMenu} className="flex items-center">
+            <img
+              src="/logo/logo.png"
+              alt="Insight Integrators"
+              className="h-9 w-auto object-contain"
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={closeMobileMenu}
+            aria-label="Close menu"
+            className="p-2 rounded-lg text-gray-500 hover:text-[#4f2d80] hover:bg-gray-50 transition-colors"
+          >
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex flex-col h-[calc(100%-5rem)] pt-4 pb-6 px-4 overflow-y-auto">
           <div className="flex-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
