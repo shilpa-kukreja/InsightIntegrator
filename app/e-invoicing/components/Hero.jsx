@@ -23,12 +23,10 @@ const COUNTRY_CODES = [
 ];
 
 const TRUST_PILLS = [
-  "Dubai-based ERP and e-invoicing implementation team",
-  "Certified on major accounting software including Microsoft, Oracle and SAP",
-  "We integrate with your accredited ASP (Peppol, 5-corner model)",
-  "Built for the UAE: FTA e-invoicing, VAT and PINT AE format",
-  // "200+ Dedicated industry experts around the globe",
-  // "2,700+ companies engagements over the past decade",
+  "Works with your accredited ASP",
+  "Odoo 17 & older, Dynamics 365 & NetSuite",
+  "Peppol PINT AE ready",
+  "Compliant before your deadline",
 ];
 
 export default function HeroSection() {
@@ -123,10 +121,10 @@ export default function HeroSection() {
     }
   };
 
-  const scrollToReadiness = () => {
+  const scrollToForm = () => {
     const el =
-      document.getElementById("solutions") ||
-      document.getElementById("services");
+      document.getElementById("book-demo") ||
+      document.getElementById("hero-form");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
@@ -151,7 +149,7 @@ export default function HeroSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <h1 className=" text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.12]">
             UAE E-Invoicing,{" "}
             <span className="text-[#4f2e80]">Done Right</span>
           </h1>
@@ -179,37 +177,63 @@ export default function HeroSection() {
               />
             </div>
 
-            {/* Value Proposition Paragraph */}
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-[14px]">
-              The way UAE businesses issue and receive invoices is undergoing its biggest shift since the introduction of VAT. Under the Ministry of Finance (MoF) and Federal Tax Authority (FTA) mandate, standard PDFs, Word documents, and scanned invoices sent by email will no longer be legally compliant for B2B and B2G transactions.{" "}
-            </p>
-
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-[14px]">
-              Every UAE business—whether VAT-registered or not—must transition to structured, machine-readable XML e-invoices transmitted exclusively through an Accredited Service Provider (ASP).
-            </p>
-
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-[14px]">
-              With the voluntary pilot already underway and Phase 1 mandatory go-live starting 1 January 2027, the window to prepare is closing fast. Migrating your ERP, mapping 51 mandatory data fields, and onboarding with an approved ASP takes months—not days. Waiting until the last minute risks operational bottlenecks, delayed payments, and steep regulatory fines under Cabinet Decision No. 173 of 2026
+            {/* Restored Value Proposition Paragraph */}
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              The UAE is moving to mandatory e-invoicing. We make your Odoo,
+              Dynamics 365 or NetSuite system issue and clear compliant
+              e-invoices through your accredited ASP — ready before your
+              deadline, with no disruption to how you bill today.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
-            <div className="flex flex-col items-start gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToForm}
+                className="group inline-flex items-center gap-3 rounded-full bg-[#4f2e80] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#4f2e80]/25 transition-all duration-200 hover:bg-[#3f2368] cursor-pointer"
+              >
+                <span>Book a Free Demo</span>
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-white text-[#4f2e80] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={14} />
+                </span>
+              </button>
+
               <a
                 href="https://wa.me/971526806400?text=Hello%2C%20I%27m%20interested%20in%20your%20UAE%20E-Invoicing.%20Please%20share%20your%20pricing%20plans%20and%20subscription%20details.%20With%20the%20compliance%20deadline%20approaching%2C%20I%27d%20appreciate%20a%20quick%20response."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#4f2e80] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#4f2e80]/25 transition-all duration-200 hover:bg-[#3f2368]"
+                className="group inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-2xs transition-all duration-200 hover:border-[#4f2e80]/40 hover:text-[#4f2e80]"
               >
-                <span>Chat With Us on WhatsApp</span>
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-white text-[#4f2e80] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span>WhatsApp Us</span>
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#4f2e80] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={14} />
                 </span>
               </a>
+            </div>
+
+            {/* Subtle Divider + 2x2 Trust Checklist */}
+            <div className="border-t border-slate-200/80 pt-5">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                {TRUST_PILLS.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2 text-xs font-medium text-slate-700 sm:text-[13px]"
+                  >
+                    <Check
+                      size={15}
+                      className="shrink-0 text-[#4f2e80]"
+                      strokeWidth={2.5}
+                    />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
 
           {/* Right Column: Book a Free Demo Form Card */}
           <motion.div
+            id="hero-form"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.14 }}
@@ -219,10 +243,6 @@ export default function HeroSection() {
               <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
                 Book a Free Demo
               </h2>
-              {/* <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                See compliant e-invoicing running in your own ERP, through your
-                ASP.
-              </p> */}
 
               {submitted ? (
                 <div className="mt-6 rounded-xl border border-[#4f2e80]/20 bg-[#4f2e80]/5 p-5 text-center">

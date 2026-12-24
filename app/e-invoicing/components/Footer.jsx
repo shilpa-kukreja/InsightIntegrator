@@ -47,10 +47,11 @@ export default function Footer({ onBookDemo }) {
               className="w-32 sm:w-36"
             />
             <p className="text-sm leading-relaxed text-gray-300">
-              <strong className="text-white">Insight Integrators L.L.C - FZ</strong> is an
-              independent advisory firm specializing in compliance, audit, governance, and risk
-              advisory.
-            </p>
+  <strong className="text-white">Insight Integrators L.L.C - FZ</strong> is an
+  independent firm specializing in compliance, audit, governance, and risk
+  management—delivering end-to-end ERP and ASP implementation for UAE
+  e-invoicing.
+</p>
 
            
           </div>
@@ -127,7 +128,7 @@ Dubai, United Arab Emirates</span>
             </h4>
 
             <p className="text-sm text-gray-300 leading-relaxed">
-              Schedule a free consultation with our senior advisory team.
+              Schedule a free consultation with our team.
             </p>
 
             <a
