@@ -321,7 +321,7 @@ export default function Navbar() {
                   className="inline-flex items-center gap-1 bg-[#4f2e80] hover:bg-[#3f2368] text-white px-3.5 py-2 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-300 shadow-md shadow-[#4f2e80]/25 cursor-pointer whitespace-nowrap"
                 >
                   <FaWhatsapp size={14} className="text-white/90" />
-                                    <span>Whatsapp Us</span>
+                                    <span>Free Appointment</span>
                 </motion.a>
 
                 {/* Mobile Menu Button */}
