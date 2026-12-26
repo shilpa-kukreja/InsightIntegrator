@@ -18,7 +18,6 @@ import Link from "next/link";
 const WHATSAPP_DEMO_URL =
   "https://wa.me/971526806400?text=Hello%2C%20I%27m%20interested%20in%20your%20UAE%20E-Invoicing.%20Please%20share%20your%20pricing%20plans%20and%20subscription%20details.%20With%20the%20compliance%20deadline%20approaching%2C%20I%27d%20appreciate%20a%20quick%20response.";
 
-
 const COMPANY_LINKS = [
   { name: "About Us", href: "https://insightintegrators.ae/about" },
   { name: "Services", href: "https://insightintegrators.ae/services" },
@@ -307,17 +306,33 @@ export default function Navbar() {
                 </motion.a>
               </nav>
 
-              {/* Mobile Menu Button */}
-              <motion.button
-                type="button"
-                onClick={() => setIsMenuOpen(true)}
-                whileTap={{ scale: 0.92 }}
-                aria-label="Open menu"
-                aria-expanded={isMenuOpen}
-                className="lg:hidden relative grid h-11 w-11 place-items-center rounded-xl text-gray-800 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
-              >
-                <Menu size={26} />
-              </motion.button>
+              {/* Mobile Right Actions: CTA + Hamburger */}
+              <div className="flex items-center gap-3 lg:hidden">
+                {/* Mobile CTA: Book a Consultation */}
+                <motion.a
+                  href={WHATSAPP_DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex items-center gap-1 bg-[#4f2e80] hover:bg-[#3f2368] text-white px-3.5 py-2 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-300 shadow-md shadow-[#4f2e80]/25 cursor-pointer whitespace-nowrap"
+                >
+                  <Calendar size={14} className="text-white/90" />
+                  <span>Book a Consultation</span>
+                </motion.a>
+
+                {/* Mobile Menu Button */}
+                <motion.button
+                  type="button"
+                  onClick={() => setIsMenuOpen(true)}
+                  whileTap={{ scale: 0.92 }}
+                  aria-label="Open menu"
+                  aria-expanded={isMenuOpen}
+                  className="lg:hidden relative grid h-11 w-11 place-items-center rounded-xl text-gray-800 transition-colors duration-200 hover:bg-[#4f2e80]/5 hover:text-[#4f2e80]"
+                >
+                  <Menu size={26} />
+                </motion.button>
+              </div>
             </div>
           </div>
         </header>

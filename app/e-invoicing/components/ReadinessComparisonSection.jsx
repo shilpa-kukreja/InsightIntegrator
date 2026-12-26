@@ -29,7 +29,7 @@ export default function ReadinessComparisonSection() {
       {/* Subtle top/bottom section glow */}
       
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"> 
         {/* Centered Header Block */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -81,10 +81,10 @@ export default function ReadinessComparisonSection() {
                   <AlertTriangle size={12} />
                   High Risk
                 </span>
-              </div>
+              </div>  
 
               <h3 className="mt-2.5 text-xl font-bold text-slate-900 sm:text-2xl">
-                What the last quarter looks like
+                What the last quarter looks like  
               </h3>
 
               <ul className="mt-6 space-y-3.5">

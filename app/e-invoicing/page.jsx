@@ -19,6 +19,8 @@ import PricingSection from "./components/PricingSection";
 import SupplierReadinessSection from "./components/SupplierReadinessSection";
 import DeadlinesSection from "./components/DeadlinesSection";
 import Footer from "./components/Footer";
+import FloatingConsultationButton from "../e-invoicing-consultancy/components/FloatingConsultationButton";
+
 
 
 export const metadata = {
@@ -53,6 +55,7 @@ export default function EInvoicingPage() {
    {/* <SupplierReadinessSection/> */}
    {/* <DeadlinesSection/> */}
    <Footer/>
+   <FloatingConsultationButton/>
    </>
   );
 }

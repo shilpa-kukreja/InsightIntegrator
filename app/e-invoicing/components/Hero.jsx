@@ -5,15 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 
 const GOOGLE_SHEET_URL =
-  "https://script.google.com/macros/s/AKfycbzgWyH3kpGAIPs9Hpxkzm0BdJ1H4zHpQkKPy1yGgp8oZnMRxiYRIBfzWctrouyAfMrjZA/exec";
-
-const ERP_OPTIONS = [
-  "Odoo",
-  "Microsoft Dynamics 365",
-  "Oracle NetSuite",
-  "SAP",
-  "Zoho / Tally / Other ERP",
-];
+  "https://script.google.com/macros/s/AKfycbwBCzDk52TTLARNVL_6wxKylgv1aCuC88c_1NXpKUugzRvB5ZSaNdoUgUN1yUdedqyrPw/exec";
 
 const COUNTRY_CODES = [
   { label: "🇦🇪 +971", value: "+971" },
@@ -32,12 +24,9 @@ const TRUST_PILLS = [
 export default function HeroSection() {
   const [formData, setFormData] = useState({
     fullName: "",
-    company: "",
     workEmail: "",
     countryCode: "+971",
     phone: "",
-    system: "Odoo",
-    notes: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,7 +38,7 @@ export default function HeroSection() {
   };
 
   // Fires conversion events to GTM (dataLayer), GA4 (gtag), and Meta Pixel (fbq)
-  const fireFormSubmitEvent = (erpSystem) => {
+  const fireFormSubmitEvent = () => {
     if (typeof window === "undefined") return;
 
     // 1. Google Tag Manager (dataLayer)
@@ -57,14 +46,12 @@ export default function HeroSection() {
     window.dataLayer.push({
       event: "form_submission",
       form_name: "hero_book_free_demo",
-      erp_system: erpSystem,
     });
 
     // 2. Google Analytics 4 direct (if gtag is loaded)
     if (typeof window.gtag === "function") {
       window.gtag("event", "generate_lead", {
         form_name: "hero_book_free_demo",
-        erp_system: erpSystem,
       });
     }
 
@@ -72,7 +59,6 @@ export default function HeroSection() {
     if (typeof window.fbq === "function") {
       window.fbq("track", "Lead", {
         content_name: "hero_book_free_demo",
-        erp_system: erpSystem,
       });
     }
   };
@@ -88,8 +74,6 @@ export default function HeroSection() {
       return;
     }
 
-    const selectedSystem = formData.system;
-
     try {
       await fetch(GOOGLE_SHEET_URL, {
         method: "POST",
@@ -101,17 +85,14 @@ export default function HeroSection() {
       });
 
       // Fire tracking event after successful submission
-      fireFormSubmitEvent(selectedSystem);
+      fireFormSubmitEvent();
 
       setSubmitted(true);
       setFormData({
         fullName: "",
-        company: "",
         workEmail: "",
         countryCode: "+971",
         phone: "",
-        system: "Odoo",
-        notes: "",
       });
     } catch (err) {
       console.error("Google Sheet submission error:", err);
@@ -264,139 +245,77 @@ export default function HeroSection() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="hero-fullname"
-                        className="block text-[11px] font-semibold text-slate-700"
-                      >
-                        Full name
-                      </label>
-                      <input
-                        id="hero-fullname"
-                        name="fullName"
-                        type="text"
-                        placeholder="Your name"
-                        value={formData.fullName}
-                        onChange={handleChange}
-                        className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="hero-company"
-                        className="block text-[11px] font-semibold text-slate-700"
-                      >
-                        Company <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="hero-company"
-                        name="company"
-                        type="text"
-                        required
-                        placeholder="Company name"
-                        value={formData.company}
-                        onChange={handleChange}
-                        className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="hero-email"
-                        className="block text-[11px] font-semibold text-slate-700"
-                      >
-                        Work email <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="hero-email"
-                        name="workEmail"
-                        type="email"
-                        required
-                        placeholder="you@company.ae"
-                        value={formData.workEmail}
-                        onChange={handleChange}
-                        className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="hero-phone"
-                        className="block text-[11px] font-semibold text-slate-700"
-                      >
-                        Mobile / WhatsApp <span className="text-red-500">*</span>
-                      </label>
-                      <div className="mt-1 flex overflow-hidden rounded-lg border border-slate-200 bg-white focus-within:border-[#4f2e80] focus-within:ring-2 focus-within:ring-[#4f2e80]/15">
-                        <select
-                          aria-label="Country code"
-                          name="countryCode"
-                          value={formData.countryCode}
-                          onChange={handleChange}
-                          className="border-r border-slate-200 bg-slate-50 px-2 py-2 text-xs text-slate-700 focus:outline-none"
-                        >
-                          {COUNTRY_CODES.map((code) => (
-                            <option key={code.value} value={code.value}>
-                              {code.label}
-                            </option>
-                          ))}
-                        </select>
-                        <input
-                          id="hero-phone"
-                          name="phone"
-                          type="tel"
-                          required
-                          placeholder="50 123 4567"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          className="w-full px-2.5 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none sm:text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
+                <form onSubmit={handleSubmit} className="mt-5 space-y-4">
                   <div>
                     <label
-                      htmlFor="hero-system"
+                      htmlFor="hero-fullname"
                       className="block text-[11px] font-semibold text-slate-700"
                     >
-                      Which system are you on today?
+                      Full name <span className="text-red-500">*</span>
                     </label>
-                    <select
-                      id="hero-system"
-                      name="system"
-                      value={formData.system}
+                    <input
+                      id="hero-fullname"
+                      name="fullName"
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      value={formData.fullName}
                       onChange={handleChange}
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                    >
-                      {ERP_OPTIONS.map((erp) => (
-                        <option key={erp} value={erp}>
-                          {erp}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="hero-notes"
-                      className="block text-[11px] font-semibold text-slate-700"
-                    >
-                      Anything we should know?
-                    </label>
-                    <textarea
-                      id="hero-notes"
-                      name="notes"
-                      rows={3}
-                      placeholder="Optional. Your phase, whether you have an ASP, how you invoice today."
-                      value={formData.notes}
-                      onChange={handleChange}
-                      className="mt-1 w-full resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
                     />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="hero-email"
+                      className="block text-[11px] font-semibold text-slate-700"
+                    >
+                      Work email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="hero-email"
+                      name="workEmail"
+                      type="email"
+                      required
+                      placeholder="you@company.ae"
+                      value={formData.workEmail}
+                      onChange={handleChange}
+                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="hero-phone"
+                      className="block text-[11px] font-semibold text-slate-700"
+                    >
+                      Mobile / WhatsApp <span className="text-red-500">*</span>
+                    </label>
+                    <div className="mt-1 flex overflow-hidden rounded-lg border border-slate-200 bg-white focus-within:border-[#4f2e80] focus-within:ring-2 focus-within:ring-[#4f2e80]/15">
+                      <select
+                        aria-label="Country code"
+                        name="countryCode"
+                        value={formData.countryCode}
+                        onChange={handleChange}
+                        className="border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs text-slate-700 focus:outline-none"
+                      >
+                        {COUNTRY_CODES.map((code) => (
+                          <option key={code.value} value={code.value}>
+                            {code.label}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        id="hero-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        placeholder="50 123 4567"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className="w-full px-3 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none sm:text-sm"
+                      />
+                    </div>
                   </div>
 
                   {errorMsg && (
@@ -427,7 +346,7 @@ export default function HeroSection() {
                   <p className="text-center text-[11px] font-medium text-slate-600">
                     Prefer to talk now? WhatsApp us or call{" "}
                     <a
-                      href="tel:+971585600903"
+                      href="tel:+971526806400"
                       className="font-semibold text-[#4f2e80] hover:underline"
                     >
                       +971526806400

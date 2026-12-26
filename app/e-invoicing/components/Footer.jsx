@@ -15,16 +15,12 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 
 export default function Footer({ onBookDemo }) {
-
- const handleReadinessClick = (e) => {
+  const handleReadinessClick = (e) => {
     if (typeof onBookDemo === "function") {
       e.preventDefault();
       onBookDemo();
     }
   };
-
-
-
 
   /* ✅ Contact info open by default on mobile */
   const [openContact, setOpenContact] = useState(true);
@@ -38,7 +34,6 @@ export default function Footer({ onBookDemo }) {
         <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#4f2e80]/20 blur-3xl" />
 
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-12 sm:py-16 grid gap-10 sm:gap-12 md:grid-cols-3">
-
           {/* ================= Brand ================= */}
           <div className="space-y-4">
             <img
@@ -47,13 +42,13 @@ export default function Footer({ onBookDemo }) {
               className="w-32 sm:w-36"
             />
             <p className="text-sm leading-relaxed text-gray-300">
-  <strong className="text-white">Insight Integrators L.L.C - FZ</strong> is an
-  independent firm specializing in compliance, audit, governance, and risk
-  management—delivering end-to-end ERP and ASP implementation for UAE
-  e-invoicing.
-</p>
-
-           
+              <strong className="text-white">
+                Insight Integrators L.L.C - FZ
+              </strong>{" "}
+              is an independent firm specializing in compliance, audit,
+              governance, and risk management—delivering end-to-end ERP and ASP
+              implementation for UAE e-invoicing.
+            </p>
           </div>
 
           {/* ================= Contact Information ================= */}
@@ -68,11 +63,7 @@ export default function Footer({ onBookDemo }) {
                 Contact Information
               </h4>
               <span className="md:hidden grid h-7 w-7 place-items-center rounded-full bg-white/5 border border-white/10 text-gray-300 transition-colors group-hover:bg-white/10">
-                {openContact ? (
-                  <Minus size={15} />
-                ) : (
-                  <Plus size={15} />
-                )}
+                {openContact ? <Minus size={15} /> : <Plus size={15} />}
               </span>
             </button>
 
@@ -113,8 +104,9 @@ export default function Footer({ onBookDemo }) {
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#4f2e80]/40 border border-[#9d7dff]/20 text-[#c9b3ff] flex-shrink-0">
                     <MapPin className="w-3.5 h-3.5" />
                   </span>
-                  <span className="leading-snug">Meydan Grandstand, Nad Al Sheba
-Dubai, United Arab Emirates</span>
+                  <span className="leading-snug">
+                    Meydan Grandstand, Nad Al Sheba Dubai, United Arab Emirates
+                  </span>
                 </div>
               </li>
             </ul>
@@ -132,9 +124,8 @@ Dubai, United Arab Emirates</span>
             </p>
 
             <a
-            href="#book-demo"
+              href="#book-demo"
               onClick={handleReadinessClick}
-        
               className="group relative inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#4f2e80] to-[#7b5aa6] px-6 py-3 rounded-xl font-semibold text-white shadow-lg shadow-[#4f2e80]/30 hover:shadow-xl hover:shadow-[#4f2e80]/40 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
             >
               <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
@@ -165,7 +156,6 @@ Dubai, United Arab Emirates</span>
 
       {/* ===================== FLOATING BUTTONS ===================== */}
       <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[100] flex flex-col gap-3 sm:gap-4">
-
         {/* ✅ CALL BUTTON — now RED */}
         <a
           href="tel:+971526806400"
@@ -173,7 +163,10 @@ Dubai, United Arab Emirates</span>
           className="group relative flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#e63946] shadow-[0_12px_30px_rgba(230,57,70,0.45)] transition-all duration-300 hover:scale-110 hover:bg-[#d32f3f]"
         >
           <span className="absolute inset-0 rounded-full animate-ping bg-[#e63946]/30" />
-          <Phone className="relative w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.2} />
+          <Phone
+            className="relative w-5 h-5 sm:w-6 sm:h-6 text-white"
+            strokeWidth={2.2}
+          />
         </a>
 
         {/* ✅ WHATSAPP BUTTON — green (kept, polished) */}
@@ -187,7 +180,6 @@ Dubai, United Arab Emirates</span>
           <span className="absolute inset-0 rounded-full animate-ping bg-[#25d366]/30" />
           <FaWhatsapp className="relative w-6 h-6 sm:w-7 sm:h-7 text-white" />
         </a>
-
       </div>
     </>
   );

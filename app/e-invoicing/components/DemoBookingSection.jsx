@@ -11,21 +11,14 @@ import {
   X,
 } from "lucide-react";
 
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzgWyH3kpGAIPs9Hpxkzm0BdJ1H4zHpQkKPy1yGgp8oZnMRxiYRIBfzWctrouyAfMrjZA/exec";
+const GOOGLE_SHEET_URL =
+  "https://script.google.com/macros/s/AKfycbwBCzDk52TTLARNVL_6wxKylgv1aCuC88c_1NXpKUugzRvB5ZSaNdoUgUN1yUdedqyrPw/exec";
 
 const DEMO_BENEFITS = [
   "A 15–30 minute call, not a sales pitch",
   "We confirm the phase and date that apply to you",
   "An honest view of what your ERP needs",
   "A clear, fixed-scope quote after the call",
-];
-
-const ERP_OPTIONS = [
-  "Odoo",
-  "Microsoft Dynamics 365",
-  "Oracle NetSuite",
-  "SAP",
-  "Zoho / Tally / Other ERP",
 ];
 
 const COUNTRY_CODES = [
@@ -38,12 +31,9 @@ const COUNTRY_CODES = [
 export default function DemoBookingSection() {
   const [formData, setFormData] = useState({
     fullName: "",
-    company: "",
     workEmail: "",
     countryCode: "+971",
     phone: "",
-    system: "Odoo",
-    message: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
@@ -68,7 +58,7 @@ export default function DemoBookingSection() {
   };
 
   // Fires conversion events to GTM (dataLayer), GA4 (gtag), and Meta Pixel (fbq)
-  const fireFormSubmitEvent = (erpSystem) => {
+  const fireFormSubmitEvent = () => {
     if (typeof window === "undefined") return;
 
     // 1. Google Tag Manager (dataLayer)
@@ -76,14 +66,12 @@ export default function DemoBookingSection() {
     window.dataLayer.push({
       event: "form_submission",
       form_name: "demo_booking_section",
-      erp_system: erpSystem,
     });
 
     // 2. Google Analytics 4 direct (if gtag is loaded)
     if (typeof window.gtag === "function") {
       window.gtag("event", "generate_lead", {
         form_name: "demo_booking_section",
-        erp_system: erpSystem,
       });
     }
 
@@ -91,7 +79,6 @@ export default function DemoBookingSection() {
     if (typeof window.fbq === "function") {
       window.fbq("track", "Lead", {
         content_name: "demo_booking_section",
-        erp_system: erpSystem,
       });
     }
   };
@@ -107,7 +94,6 @@ export default function DemoBookingSection() {
       return;
     }
 
-    const selectedSystem = formData.system;
     const userName = formData.fullName;
 
     try {
@@ -117,26 +103,20 @@ export default function DemoBookingSection() {
         headers: {
           "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify({
-          ...formData,
-          notes: formData.message,
-        }),
+        body: JSON.stringify(formData),
       });
 
       // Fire tracking event after successful submission
-      fireFormSubmitEvent(selectedSystem);
+      fireFormSubmitEvent();
 
       setSubmittedName(userName);
       setSubmitted(true);
       setShowPopup(true);
       setFormData({
         fullName: "",
-        company: "",
         workEmail: "",
         countryCode: "+971",
         phone: "",
-        system: "Odoo",
-        message: "",
       });
     } catch (err) {
       console.error("Google Sheet submission error:", err);
@@ -240,7 +220,9 @@ export default function DemoBookingSection() {
                     Free Demo Request Confirmed
                   </h4>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    Thank you, {submittedName || "there"}. Our e-invoicing specialist will contact you within one business day. For a faster response, message us on WhatsApp.
+                    Thank you, {submittedName || "there"}. Our e-invoicing
+                    specialist will contact you within one business day. For a
+                    faster response, message us on WhatsApp.
                   </p>
                   <button
                     type="button"
@@ -252,138 +234,76 @@ export default function DemoBookingSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="demo-fullname"
-                        className="block text-xs font-semibold text-slate-700"
-                      >
-                        Full name
-                      </label>
-                      <input
-                        id="demo-fullname"
-                        name="fullName"
-                        type="text"
-                        placeholder="Your name"
-                        value={formData.fullName}
-                        onChange={handleChange}
-                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="demo-company"
-                        className="block text-xs font-semibold text-slate-700"
-                      >
-                        Company <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="demo-company"
-                        name="company"
-                        type="text"
-                        required
-                        placeholder="Company name"
-                        value={formData.company}
-                        onChange={handleChange}
-                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="demo-email"
-                        className="block text-xs font-semibold text-slate-700"
-                      >
-                        Work email <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id="demo-email"
-                        name="workEmail"
-                        type="email"
-                        required
-                        placeholder="you@company.ae"
-                        value={formData.workEmail}
-                        onChange={handleChange}
-                        className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="demo-phone"
-                        className="block text-xs font-semibold text-slate-700"
-                      >
-                        Phone <span className="text-red-500">*</span>
-                      </label>
-                      <div className="mt-1.5 flex overflow-hidden rounded-lg border border-slate-200 bg-white transition focus-within:border-[#4f2e80] focus-within:ring-2 focus-within:ring-[#4f2e80]/15">
-                        <select
-                          aria-label="Country code"
-                          name="countryCode"
-                          value={formData.countryCode}
-                          onChange={handleChange}
-                          className="border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs text-slate-700 focus:outline-none"
-                        >
-                          {COUNTRY_CODES.map((code) => (
-                            <option key={code.value} value={code.value}>
-                              {code.label}
-                            </option>
-                          ))}
-                        </select>
-                        <input
-                          id="demo-phone"
-                          name="phone"
-                          type="tel"
-                          required
-                          placeholder="50 123 4567"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          className="w-full px-3 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none sm:text-sm"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
                   <div>
                     <label
-                      htmlFor="demo-system"
+                      htmlFor="demo-fullname"
                       className="block text-xs font-semibold text-slate-700"
                     >
-                      Which system are you on today?
+                      Full name <span className="text-red-500">*</span>
                     </label>
-                    <select
-                      id="demo-system"
-                      name="system"
-                      value={formData.system}
+                    <input
+                      id="demo-fullname"
+                      name="fullName"
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      value={formData.fullName}
                       onChange={handleChange}
-                      className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
-                    >
-                      {ERP_OPTIONS.map((erp) => (
-                        <option key={erp} value={erp}>
-                          {erp}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="demo-message"
-                      className="block text-xs font-semibold text-slate-700"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="demo-message"
-                      name="message"
-                      rows={3}
-                      placeholder="Optional. Your phase, whether you have an ASP, how you invoice today."
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="mt-1.5 w-full resize-none rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
+                      className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
                     />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="demo-email"
+                      className="block text-xs font-semibold text-slate-700"
+                    >
+                      Work email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="demo-email"
+                      name="workEmail"
+                      type="email"
+                      required
+                      placeholder="you@company.ae"
+                      value={formData.workEmail}
+                      onChange={handleChange}
+                      className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 transition focus:border-[#4f2e80] focus:ring-2 focus:ring-[#4f2e80]/15 focus:outline-none sm:text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="demo-phone"
+                      className="block text-xs font-semibold text-slate-700"
+                    >
+                      Mobile / WhatsApp <span className="text-red-500">*</span>
+                    </label>
+                    <div className="mt-1.5 flex overflow-hidden rounded-lg border border-slate-200 bg-white transition focus-within:border-[#4f2e80] focus-within:ring-2 focus-within:ring-[#4f2e80]/15">
+                      <select
+                        aria-label="Country code"
+                        name="countryCode"
+                        value={formData.countryCode}
+                        onChange={handleChange}
+                        className="border-r border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs text-slate-700 focus:outline-none"
+                      >
+                        {COUNTRY_CODES.map((code) => (
+                          <option key={code.value} value={code.value}>
+                            {code.label}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        id="demo-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        placeholder="50 123 4567"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className="w-full px-3 py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none sm:text-sm"
+                      />
+                    </div>
                   </div>
 
                   {errorMsg && (
@@ -476,7 +396,8 @@ export default function DemoBookingSection() {
               </h3>
 
               <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Our e-invoicing specialist will contact you within one business day. For a faster response, message us on WhatsApp.
+                Our e-invoicing specialist will contact you within one business
+                day. For a faster response, message us on WhatsApp.
               </p>
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
