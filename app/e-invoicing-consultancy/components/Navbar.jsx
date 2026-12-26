@@ -14,6 +14,8 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ContactPopup from "../../components/landingcomponents/ContactPopup";
 import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
+
 
 const WHATSAPP_DEMO_URL =
   "https://wa.me/971526806400?text=Hello%2C%20I%27m%20interested%20in%20your%20UAE%20E-Invoicing.%20Please%20share%20your%20pricing%20plans%20and%20subscription%20details.%20With%20the%20compliance%20deadline%20approaching%2C%20I%27d%20appreciate%20a%20quick%20response.";
@@ -318,8 +320,8 @@ export default function Navbar() {
                   whileTap={{ scale: 0.96 }}
                   className="inline-flex items-center gap-1 bg-[#4f2e80] hover:bg-[#3f2368] text-white px-3.5 py-2 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-300 shadow-md shadow-[#4f2e80]/25 cursor-pointer whitespace-nowrap"
                 >
-                  <Calendar size={14} className="text-white/90" />
-                  <span>Book a Consultation</span>
+                  <FaWhatsapp size={14} className="text-white/90" />
+                                    <span>Whatsapp Us</span>
                 </motion.a>
 
                 {/* Mobile Menu Button */}
