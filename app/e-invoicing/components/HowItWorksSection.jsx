@@ -80,7 +80,7 @@ export default function HowItWorksSection({ onBookDemo }) {
             id="how-it-works-heading"
             className=" text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
-            E-invoicing in UAE: from a free readiness check to{" "}
+            E invoicing in UAE: from a free readiness check to{" "}
             <span className="text-[#4f2e80]">compliant invoicing</span>
           </h2>
         </motion.div>

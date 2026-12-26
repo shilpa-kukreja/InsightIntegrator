@@ -141,7 +141,7 @@ export default function SolutionCoversSection() {
               <strong className="font-bold text-white">
                 Plus testing and go-live:
               </strong>{" "}
-              your e-invoicing consultant validates against the ASP, runs a pilot, and supports you through the switch.
+              your e invoicing consultant validates against the ASP, runs a pilot, and supports you through the switch.
             </p>
           </div>
 
