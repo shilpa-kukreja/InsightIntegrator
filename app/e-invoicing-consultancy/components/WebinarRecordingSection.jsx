@@ -5,10 +5,20 @@ import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 
 export default function WebinarRecordingSection({
-  thumbnailSrc = "/images/webinar-thumbnail.jpg",
-  videoUrl = "https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1",
+  thumbnailSrc = "/youtube/image.png",
+  videoUrl = "https://www.youtube.com/embed/svqhWHi_7Rg?si=dv3bRGV933vcQKFa",
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
+
+  // Extract a YouTube video ID from the embed URL so we can build a reliable
+  // fallback thumbnail if the local thumbnail image fails to load.
+  const videoId = videoUrl.match(
+    /(?:youtube\.com\/embed\/|youtu\.be\/|youtube\.com\/watch\?v=)([A-Za-z0-9_-]{11})/
+  )?.[1];
+
+  const fallbackThumb = videoId
+    ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+    : thumbnailSrc;
 
   return (
     <section
@@ -62,9 +72,10 @@ export default function WebinarRecordingSection({
                   <iframe
                     src={videoUrl}
                     title="Webinar recording: e-Invoicing in the UAE"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
-                    className="h-full w-full border-0"
+                    className="absolute inset-0 h-full w-full border-0"
                   />
                 ) : (
                   <button
@@ -73,10 +84,16 @@ export default function WebinarRecordingSection({
                     aria-label="Play webinar recording"
                     className="group relative block h-full w-full cursor-pointer overflow-hidden text-left"
                   >
-                    {/* Thumbnail Image */}
+                    {/* Thumbnail Image with fallback so it never shows pure black */}
                     <img
                       src={thumbnailSrc}
                       alt="Webinar recording: e-Invoicing in the UAE"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.src !== fallbackThumb) {
+                          img.src = fallbackThumb;
+                        }
+                      }}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
 

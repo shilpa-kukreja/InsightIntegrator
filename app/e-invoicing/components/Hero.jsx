@@ -160,7 +160,7 @@ export default function HeroSection() {
 
             {/* Restored Value Proposition Paragraph */}
             <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-              The UAE is moving to mandatory e-invoicing. We make your Odoo,
+              The UAE is moving to mandatory e invoicing. We make your Odoo,
               Dynamics 365 or NetSuite system issue and clear compliant
               e-invoices through your accredited ASP — ready before your
               deadline, with no disruption to how you bill today.

@@ -23,7 +23,7 @@ const SERVICES = [
     icon: ClipboardCheck,
     title: "Readiness and gap assessment",
     description:
-      "Review the client's invoicing processes, systems and data against the PINT AE requirements. Deliver a gap report and a prioritised action plan.",
+      "Review the client's invoicing processes, systems and data against the PINT AE requirements. Deliver a gap report and a prioritised action plan on einvoicing.",
   },
   {
     id: "asp-selection-support",

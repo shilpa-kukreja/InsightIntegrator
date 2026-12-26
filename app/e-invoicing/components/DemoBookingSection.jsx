@@ -156,9 +156,9 @@ export default function DemoBookingSection() {
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Book a free call. We will confirm which phase applies to you, look
-              at the system you invoice from today, and give you an honest view
-              of the work involved.
+              Book a free UAE e-invoicing call. We will confirm which phase
+              applies to you, look at the system you invoice from today, and
+              give you an honest view of the work involved.
             </p>
 
             <ul className="mt-6 space-y-3">

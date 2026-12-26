@@ -73,7 +73,7 @@ export default function TimelineSection({ onBookDemo }) {
             id="timeline-heading"
             className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
-            Find your phase, then work back from{" "}
+            E-invoicing UAE: find your phase, then work back from{" "}
             <span className="text-[#4f2e80]">your go-live date</span>
           </h2>
         </motion.div>
@@ -206,9 +206,9 @@ export default function TimelineSection({ onBookDemo }) {
 
         {/* Supporting Note Below Table */}
         <p className="mt-5 max-w-3xl text-xs leading-relaxed text-slate-500 sm:text-sm">
-          Whichever phase you are in, the work is the same: pick your ASP,
-          connect it to your ERP, test, and train your team. That takes weeks,
-          not days.{" "}
+          Whichever e-invoicing UAE phase you are in, the work is the same: pick
+          your ASP, connect it to your ERP, test, and train your team. That takes
+          weeks, not days.{" "}
           <strong className="font-semibold text-slate-800">
             Not sure which phase you are in?
           </strong>{" "}
@@ -235,8 +235,8 @@ export default function TimelineSection({ onBookDemo }) {
                 Not sure which phase you are in?
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                A free 15-minute readiness check confirms your phase, your dates
-                and what to do next.
+                A free 15-minute e-invoicing UAE readiness check confirms your
+                phase, your dates and what to do next.
               </p>
             </div>
 

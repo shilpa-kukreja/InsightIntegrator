@@ -151,7 +151,7 @@ export default function ReadinessComparisonSection() {
           transition={{ duration: 0.4, delay: 0.18 }}
           className="mt-8 text-center text-xs font-medium text-slate-500 sm:text-sm"
         >
-          The earlier you start, the smoother and cheaper the switch.
+          The earlier you start your e-invoicing compliance, the smoother and cheaper the switch.
         </motion.p>
       </div>
     </section>

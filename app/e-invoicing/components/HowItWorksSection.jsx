@@ -80,7 +80,7 @@ export default function HowItWorksSection({ onBookDemo }) {
             id="how-it-works-heading"
             className=" text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15]"
           >
-            From a free readiness check to{" "}
+            E-invoicing in UAE: from a free readiness check to{" "}
             <span className="text-[#4f2e80]">compliant invoicing</span>
           </h2>
         </motion.div>
@@ -153,8 +153,9 @@ export default function HowItWorksSection({ onBookDemo }) {
                 Get your ERP e-invoicing ready
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Book a free call. We will confirm your phase, look at your
-                system, and give you an honest view of the work involved.
+                Book a free call. We will confirm your e-invoicing in UAE phase,
+                look at your system, and give you an honest view of the work
+                involved.
               </p>
             </div>
 
