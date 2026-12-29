@@ -200,7 +200,7 @@ export default function DemoBookingSection() {
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xl font-bold text-slate-900">
-                    Book a Free Demo
+                    Book a Free Consultancy
                   </h3>
                   <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                     We reply within one business day.

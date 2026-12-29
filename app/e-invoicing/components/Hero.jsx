@@ -222,7 +222,7 @@ export default function HeroSection() {
           >
             <div className="rounded-2xl border border-[#4f2e80]/12 bg-white p-6 shadow-xl shadow-[#4f2e80]/[0.08] sm:p-7">
               <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
-                Book a Free Demo
+                Book a Free Consultancy
               </h2>
 
               {submitted ? (
